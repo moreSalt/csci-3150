@@ -1,27 +1,24 @@
 <!doctype html>
 <html lang="en" data-theme="zine">
     <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta
             name="description"
-            content="What universal design is: part of Design for Everybody, a zine-style guide to universal design."
-        />
+            content="What universal design is: part of Design for Everybody, a zine-style guide to universal design.">
         <title>What universal design is - Design for Everybody</title>
-        <link rel="icon" href="data:," />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="icon" href="data:,">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link
             href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400..700&display=swap"
-            rel="stylesheet"
-        />
+            rel="stylesheet">
         <link
             href="https://cdn.jsdelivr.net/npm/daisyui@5"
             rel="stylesheet"
-            type="text/css"
-        />
+            type="text/css">
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-        <link href="final.css" rel="stylesheet" />
+        <link href="final.css" rel="stylesheet">
     </head>
     <body>
         <!-- HEADER START -->
@@ -57,8 +54,7 @@
                                 <path
                                     stroke-linecap="square"
                                     stroke-width="3"
-                                    d="M4 6h16M4 12h16M4 18h16"
-                                />
+                                    d="M4 6h16M4 12h16M4 18h16" />
                             </svg>
                             Menu
                         </summary>
@@ -97,40 +93,463 @@
                 <div class="mx-auto max-w-6xl px-4 py-12 md:py-16">
                     <p class="sticker mb-6">Learn the ideas</p>
                     <h1 class="poster-title">What universal design is</h1>
-                    <p class="mt-6 max-w-2xl text-lg md:text-xl">The vocabulary and ideas behind designing for everybody.</p>
+                    <p class="mt-6 max-w-2xl text-lg md:text-xl">
+                        Universal design has its own vocabulary: seven
+                        principles, five design concepts and four letters
+                        that sum up the accessibility standard. This page
+                        explains each one with an example from the web.
+                    </p>
                 </div>
             </div>
-            <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-2">
-                <section aria-labelledby="s1" class="zine-box bg-base-100 p-6">
-                    <h2 id="s1" class="text-2xl uppercase">Defining universal design</h2>
-                    <p class="mt-2">UD compared with accessibility and usability.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
-                <section aria-labelledby="s2" class="zine-box bg-base-100 p-6">
-                    <h2 id="s2" class="text-2xl uppercase">The 7 principles, on the web</h2>
-                    <p class="mt-2">Equitable use, flexibility, simplicity, perceptible info, error tolerance, low effort, size and space.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
-                <section aria-labelledby="s3" class="zine-box bg-base-100 p-6">
-                    <h2 id="s3" class="text-2xl uppercase">Norman's design concepts</h2>
-                    <p class="mt-2">Affordance, constraints, feedback, visibility and mapping.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
-                <section aria-labelledby="s4" class="zine-box bg-base-100 p-6">
-                    <h2 id="s4" class="text-2xl uppercase">Types of disability and what gets in the way</h2>
-                    <p class="mt-2">Visual, auditory, physical, speech and cognitive.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
-                <section aria-labelledby="s5" class="zine-box bg-base-100 p-6">
-                    <h2 id="s5" class="text-2xl uppercase">Assistive technology</h2>
-                    <p class="mt-2">Screen readers, magnifiers, switch access, captions, voice control.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
-                <section aria-labelledby="s6" class="zine-box bg-base-100 p-6">
-                    <h2 id="s6" class="text-2xl uppercase">The standard: WCAG and POUR</h2>
-                    <p class="mt-2">Perceivable, Operable, Understandable, Robust.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
+
+            <div class="page-grid mx-auto max-w-6xl px-4 py-10 md:py-14">
+                <nav class="toc" aria-labelledby="toc-heading">
+                    <h2 id="toc-heading">On this page</h2>
+                    <ol>
+                        <li><a href="#definition">Defining universal design</a></li>
+                        <li><a href="#principles">The 7 principles</a></li>
+                        <li><a href="#norman">Norman's design concepts</a></li>
+                        <li><a href="#disabilities">Disabilities and barriers</a></li>
+                        <li><a href="#assistive-tech">Assistive technology</a></li>
+                        <li><a href="#wcag">WCAG and POUR</a></li>
+                        <li><a href="#sources">Sources</a></li>
+                    </ol>
+                </nav>
+
+                <div class="content">
+                    <section id="definition">
+                        <h2>Defining universal design</h2>
+                        <p class="lead">
+                            The term comes from architecture. Ron Mace, an
+                            architect who used a wheelchair, coined it at North
+                            Carolina State University.
+                        </p>
+                        <blockquote class="pullquote">
+                            <p>
+                                The design of products and environments to be
+                                usable by all people, to the greatest extent
+                                possible, without the need for adaptation or
+                                specialized design.
+                            </p>
+                            <footer>Ron Mace, Center for Universal Design</footer>
+                        </blockquote>
+                        <p>
+                            Two phrases in that sentence do most of the work.
+                            <strong>"To the greatest extent possible"</strong>
+                            admits that no design works for every single
+                            person, so the goal is to keep widening who it
+                            works for. <strong>"Without the need for
+                            adaptation"</strong> means one design for
+                            everybody, with no separate "accessible version"
+                            off to the side.
+                        </p>
+                        <h3>Three words people mix up</h3>
+                        <dl>
+                            <dt>Accessibility</dt>
+                            <dd>
+                                Can people with disabilities perceive,
+                                understand, navigate and use it? Accessibility
+                                is measured against a standard, usually
+                                <abbr title="Web Content Accessibility Guidelines">WCAG</abbr>.
+                            </dd>
+                            <dt>Usability</dt>
+                            <dd>
+                                Can the intended users get their task done
+                                easily and without frustration? A site can be
+                                usable for most people and still lock some
+                                people out completely.
+                            </dd>
+                            <dt>Universal design</dt>
+                            <dd>
+                                Plan for the widest range of people from the
+                                first sketch, so that the same design is both
+                                accessible and usable for all of them.
+                            </dd>
+                        </dl>
+                        <h3>Universal design is not assistive technology</h3>
+                        <p>
+                            Assistive technology is a separate product that one
+                            person adds to bridge a gap, like a screen reader.
+                            Universal design is a quality of the thing itself.
+                            Howard Kramer's course text sums up the
+                            difference: assistive technology comes after the
+                            fact and puts the burden on the user, while
+                            universal design comes before the fact and puts
+                            the burden on the designer.
+                            A ramp built into the entrance is universal design;
+                            a portable ramp someone has to ask for is not. The
+                            two work together: a universally designed web page
+                            is one that assistive technology can read without
+                            trouble.
+                        </p>
+                    </section>
+
+                    <section id="principles">
+                        <h2>The 7 principles</h2>
+                        <p>
+                            In 1997 a group of architects, product designers
+                            and engineers led by Ron Mace wrote down seven
+                            principles of universal design. They were written
+                            for buildings and products. Each one also fits the
+                            web, including the last two, which sound like they
+                            are only about physical space.
+                        </p>
+                        <ol class="card-list">
+                            <li>
+                                <h3>Equitable use</h3>
+                                <p>The design is useful and marketable to people with diverse abilities.</p>
+                                <p class="on-web">
+                                    <strong>On the web:</strong> everybody gets
+                                    the same site. No "text-only version", no
+                                    feature that only works with a mouse.
+                                </p>
+                            </li>
+                            <li>
+                                <h3>Flexibility in use</h3>
+                                <p>The design accommodates a wide range of individual preferences and abilities.</p>
+                                <p class="on-web">
+                                    <strong>On the web:</strong> the page works
+                                    with a mouse, keyboard, touch or voice. It
+                                    survives zooming, a narrow screen and the
+                                    user's own font size.
+                                </p>
+                            </li>
+                            <li>
+                                <h3>Simple and intuitive use</h3>
+                                <p>Use of the design is easy to understand, regardless of the user's experience, knowledge, language skills, or current concentration level.</p>
+                                <p class="on-web">
+                                    <strong>On the web:</strong> plain
+                                    language, navigation in the same place on
+                                    every page, and labels that say what a
+                                    button does.
+                                </p>
+                            </li>
+                            <li>
+                                <h3>Perceptible information</h3>
+                                <p>The design communicates necessary information effectively to the user, regardless of ambient conditions or the user's sensory abilities.</p>
+                                <p class="on-web">
+                                    <strong>On the web:</strong> alt text for
+                                    images, captions for video, strong
+                                    contrast, and never using color as the only
+                                    signal.
+                                </p>
+                            </li>
+                            <li>
+                                <h3>Tolerance for error</h3>
+                                <p>The design minimizes hazards and the adverse consequences of accidental or unintended actions.</p>
+                                <p class="on-web">
+                                    <strong>On the web:</strong> an undo
+                                    option, a confirmation before deleting,
+                                    and form errors that say what went wrong
+                                    and how to fix it.
+                                </p>
+                            </li>
+                            <li>
+                                <h3>Low physical effort</h3>
+                                <p>The design can be used efficiently and comfortably and with a minimum of fatigue.</p>
+                                <p class="on-web">
+                                    <strong>On the web:</strong> a skip link so
+                                    keyboard users don't tab through the menu
+                                    on every page, autofill in forms, and no
+                                    actions that need precise dragging.
+                                </p>
+                            </li>
+                            <li>
+                                <h3>Size and space for approach and use</h3>
+                                <p>Appropriate size and space is provided for approach, reach, manipulation, and use regardless of user's body size, posture, or mobility.</p>
+                                <p class="on-web">
+                                    <strong>On the web:</strong> buttons and
+                                    links big enough to tap, with space between
+                                    them, readable type sizes and generous
+                                    white space.
+                                </p>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section id="norman">
+                        <h2>Norman's design concepts</h2>
+                        <p>
+                            In <cite>The Design of Everyday Things</cite>, Don
+                            Norman explains why some objects are obvious to use
+                            and others make you feel stupid. His concepts give
+                            you words for what is wrong with an interface. For
+                            each one, ask the universal design question: does
+                            this still work for someone who can't see the
+                            screen, or can't use a mouse?
+                        </p>
+                        <ol class="card-list">
+                            <li>
+                                <h3>Affordance</h3>
+                                <p>
+                                    What an object lets you do. A button
+                                    affords pressing; a text field affords
+                                    typing.
+                                </p>
+                                <p class="on-web">
+                                    <strong>For everybody:</strong> a real
+                                    <code>&lt;button&gt;</code> affords
+                                    pressing with a mouse, a keyboard, a
+                                    switch and a voice command. A clickable
+                                    <code>&lt;div&gt;</code> only affords
+                                    clicking.
+                                </p>
+                            </li>
+                            <li>
+                                <h3>Constraints</h3>
+                                <p>
+                                    Limits that stop you from doing the wrong
+                                    thing. A date picker won't let you choose
+                                    February 30.
+                                </p>
+                                <p class="on-web">
+                                    <strong>For everybody:</strong> use
+                                    <code>type="email"</code> and
+                                    <code>required</code> so the browser
+                                    catches mistakes, and tell people the
+                                    rules before they type, not after.
+                                </p>
+                            </li>
+                            <li>
+                                <h3>Feedback</h3>
+                                <p>
+                                    The response that tells you your action
+                                    worked. A button looks pressed; a message
+                                    says "Saved".
+                                </p>
+                                <p class="on-web">
+                                    <strong>For everybody:</strong> feedback
+                                    that is only a color change is invisible
+                                    to a screen reader. Put it in text, and
+                                    announce it with a status message.
+                                </p>
+                            </li>
+                            <li>
+                                <h3>Visibility</h3>
+                                <p>
+                                    The options you need are in view, and you
+                                    can tell what state things are in.
+                                </p>
+                                <p class="on-web">
+                                    <strong>For everybody:</strong> for a
+                                    blind user, visibility means structure.
+                                    Headings, landmarks and labels make the
+                                    options "visible" to a screen reader. For
+                                    keyboard users it means a focus outline
+                                    you can see.
+                                </p>
+                            </li>
+                            <li>
+                                <h3>Mapping</h3>
+                                <p>
+                                    The link between a control and what it
+                                    affects. The left knob should run the left
+                                    burner.
+                                </p>
+                                <p class="on-web">
+                                    <strong>For everybody:</strong> keep the
+                                    order in the code the same as the order on
+                                    screen, so pressing
+                                    <kbd>Tab</kbd> moves where you expect, and
+                                    put each label next to its field.
+                                </p>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section id="disabilities">
+                        <h2>Disabilities and barriers</h2>
+                        <p>
+                            The <abbr title="World Wide Web Consortium">W3C</abbr>
+                            describes five broad areas of disability that
+                            affect how people use the web. The barrier is in
+                            the design, not in the person, so each row below
+                            also lists what removes it.
+                        </p>
+                        <div class="table-wrap" role="region" aria-labelledby="barriers-caption" tabindex="0">
+                            <table class="zine-table">
+                                <caption id="barriers-caption"><span>Five areas of disability, the barriers they meet online and what helps</span></caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Area</th>
+                                        <th scope="col">Includes</th>
+                                        <th scope="col">Common barriers</th>
+                                        <th scope="col">What helps</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Auditory</th>
+                                        <td>Deafness, hard of hearing</td>
+                                        <td>Video and audio with no captions or transcript</td>
+                                        <td>Captions, transcripts, visual alerts</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Cognitive and learning</th>
+                                        <td>ADHD, dyslexia, memory loss, brain injury</td>
+                                        <td>Dense text, moving content, time limits, layouts that change</td>
+                                        <td>Plain language, clear headings, consistent navigation, a way to pause motion</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Physical</th>
+                                        <td>Paralysis, tremor, arthritis, limb difference</td>
+                                        <td>Controls that need a mouse, tiny targets, short timeouts</td>
+                                        <td>Full keyboard support, large targets, skip links</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Speech</th>
+                                        <td>Stuttering, being non-verbal</td>
+                                        <td>Voice-only controls, phone-only customer support</td>
+                                        <td>A text option for everything: chat, email, forms</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Visual</th>
+                                        <td>Blindness, low vision, color blindness</td>
+                                        <td>Images with no alt text, low contrast, meaning shown only by color</td>
+                                        <td>Alt text, semantic HTML, strong contrast, text that can be resized</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>
+                            Real people don't fit neatly into one row. Many
+                            have more than one disability, and the W3C
+                            recommends thinking about what people need to do,
+                            not about medical categories. The
+                            <a href="why.html#everyone">Why page</a> shows how
+                            the same barriers also hit people temporarily.
+                        </p>
+                    </section>
+
+                    <section id="assistive-tech">
+                        <h2>Assistive technology</h2>
+                        <p>
+                            Assistive technology
+                            (<abbr title="assistive technology">AT</abbr>) is
+                            the hardware and software disabled people use to
+                            get around barriers. As a designer you don't build
+                            it, but everything it does depends on your markup.
+                        </p>
+                        <dl>
+                            <dt>Screen readers</dt>
+                            <dd>
+                                Read the page aloud or send it to a braille
+                                display. JAWS and NVDA run on Windows, VoiceOver
+                                on Apple devices and TalkBack on Android.
+                                Users jump between headings, landmarks and
+                                links, so a page without them is one long
+                                wall of speech.
+                            </dd>
+                            <dt>Screen magnifiers and zoom</dt>
+                            <dd>
+                                Enlarge part of the screen. Layouts that don't
+                                reflow force people to scroll sideways for
+                                every line.
+                            </dd>
+                            <dt>Speech recognition</dt>
+                            <dd>
+                                Lets people control the computer by voice,
+                                saying things like "click Submit". It only
+                                works when the visible label matches the
+                                button's real name.
+                            </dd>
+                            <dt>Switches and alternative keyboards</dt>
+                            <dd>
+                                Let people with limited movement operate a
+                                computer with one or two buttons, a mouth
+                                stick or eye tracking. They rely on the same
+                                focus order as the
+                                <kbd>Tab</kbd> key.
+                            </dd>
+                            <dt>Captions and transcripts</dt>
+                            <dd>
+                                Turn speech and sound into text for people who
+                                can't hear it.
+                            </dd>
+                        </dl>
+                    </section>
+
+                    <section id="wcag">
+                        <h2>WCAG and POUR</h2>
+                        <p>
+                            The Web Content Accessibility Guidelines are the
+                            international standard for web accessibility,
+                            written by the W3C. Laws and policies around the
+                            world point to them, including the
+                            <a href="why.html#law">2024 ADA rule</a>. WCAG is
+                            organized under four principles that spell POUR.
+                        </p>
+                        <div class="table-wrap" role="region" aria-labelledby="pour-caption" tabindex="0">
+                            <table class="zine-table">
+                                <caption id="pour-caption"><span>The four POUR principles of WCAG</span></caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Principle</th>
+                                        <th scope="col">What it means</th>
+                                        <th scope="col">Example</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Perceivable</th>
+                                        <td>People can take in the content with the senses they have.</td>
+                                        <td>Alt text, captions, enough contrast</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Operable</th>
+                                        <td>People can use every control and get around the page.</td>
+                                        <td>Everything works from a keyboard; moving content can be paused</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Understandable</th>
+                                        <td>The content and the way the page behaves make sense.</td>
+                                        <td>The page language is set; form errors are explained</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Robust</th>
+                                        <td>The page works with many browsers and assistive technologies.</td>
+                                        <td>Valid, semantic HTML</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h3>Levels and versions</h3>
+                        <p>
+                            Each WCAG requirement is called a success criterion
+                            and has a level: A (the minimum), AA or AAA (the
+                            strictest). Level AA is the target most laws and
+                            organizations use. WCAG 2.0 came out in 2008,
+                            version 2.1 added mobile and low-vision criteria in
+                            2018, and version 2.2 followed in 2023.
+                        </p>
+                        <h3>How WCAG and universal design fit together</h3>
+                        <p>
+                            WCAG is a checklist you can test against.
+                            Universal design is the way of thinking that gets
+                            you there. If you only chase the checklist, you
+                            end up patching problems at the end. If you start
+                            from the seven principles, most of the checklist
+                            is already met by the time you test.
+                        </p>
+                    </section>
+
+                    <section id="sources">
+                        <h2>Sources</h2>
+                        <ol class="sources">
+                            <li>Centre for Excellence in Universal Design. <a href="https://universaldesign.ie/about-universal-design/the-7-principles">The 7 Principles of Universal Design</a>.</li>
+                            <li>Howard Kramer. <cite>Universal Design for Digital Media</cite>, chapters 1 to 3 (course reading).</li>
+                            <li>Sarah Horton and Whitney Quesenbery. <cite>A Web for Everyone</cite>, chapter 1 (course reading).</li>
+                            <li>Don Norman. <cite>The Design of Everyday Things</cite>, revised edition (2013).</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/people-use-web/abilities-barriers/">Diverse Abilities and Barriers</a>.</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/people-use-web/tools-techniques/">Tools and Techniques</a>.</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG 2 Overview</a>.</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/fundamentals/accessibility-usability-inclusion/">Accessibility, Usability, and Inclusion</a>.</li>
+                        </ol>
+                        <p class="next-page">
+                            <a href="how.html" class="btn btn-neutral btn-lg rounded-none">Next: how to build it</a>
+                        </p>
+                    </section>
+                </div>
             </div>
         </main>
 

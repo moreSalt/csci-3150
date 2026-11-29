@@ -67,9 +67,9 @@ h3,
     letter-spacing: -0.01em;
 }
 
-/* Fluid poster headline: 2.75rem on phones up to 6rem on wide screens */
+/* Fluid poster headline: 2.25rem on small phones up to 6rem on wide screens */
 .poster-title {
-    font-size: clamp(2.75rem, 9vw + 0.5rem, 6rem);
+    font-size: clamp(2.25rem, 9vw + 0.5rem, 6rem);
     text-transform: uppercase;
 }
 
@@ -215,6 +215,455 @@ main a:not(.btn):not(.zine-card) {
     to {
         transform: translateX(-50%);
     }
+}
+
+/* ---------- Content pages (Why, What, How, Behind this site) ---------- */
+
+/* Mobile first: one column. From 64rem up, the "On this page" list sits
+   in a sticky left column beside the content (CSS Grid). */
+.page-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+}
+
+@media (min-width: 64rem) {
+    .page-grid {
+        grid-template-columns: 16rem minmax(0, 1fr);
+        gap: 3.5rem;
+        align-items: start;
+    }
+
+    .toc {
+        position: sticky;
+        top: 1.5rem;
+    }
+}
+
+.toc {
+    padding: 1.25rem;
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-hard);
+    background: var(--paper);
+}
+
+.toc h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+    text-transform: uppercase;
+}
+
+.toc a {
+    display: block;
+    padding: 0.45rem 0;
+    font-weight: 700;
+}
+
+.content section {
+    scroll-margin-top: 1.5rem;
+}
+
+.content section + section {
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 3px solid var(--ink);
+}
+
+.content h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.625rem, 3vw + 0.75rem, 2.5rem);
+    text-transform: uppercase;
+}
+
+.content h3 {
+    margin: 2rem 0 0.5rem;
+    font-size: 1.3125rem;
+    line-height: 1.2;
+}
+
+/* Keep lines of running text to a readable length */
+.content p,
+.content li,
+.content dd,
+.content blockquote {
+    max-width: 68ch;
+}
+
+.content p + p,
+.content p + ul,
+.content p + ol,
+.content ul + p,
+.content ol + p,
+.content dl + p,
+.content p + dl {
+    margin-top: 1rem;
+}
+
+.content ul:not([class]),
+.content ol:not([class]) {
+    padding-left: 1.5rem;
+}
+
+.content ul:not([class]) {
+    list-style: square;
+}
+
+.content ol:not([class]) {
+    list-style: decimal;
+}
+
+.content li + li {
+    margin-top: 0.5rem;
+}
+
+.content dt {
+    margin-top: 1.25rem;
+    font-weight: 700;
+}
+
+.content dt:first-child {
+    margin-top: 0;
+}
+
+.content strong {
+    font-weight: 700;
+}
+
+.lead {
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+/* Big-number callouts */
+.stat-row {
+    display: grid;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+@media (min-width: 40rem) {
+    .stat-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-hard);
+    background: var(--yellow);
+}
+
+.content .stat + .stat {
+    margin-top: 0;
+}
+
+.stat__num {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw + 1rem, 3.25rem);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.stat__src {
+    margin-top: auto;
+    font-size: 0.9375rem;
+    font-style: normal;
+    font-weight: 700;
+}
+
+/* Pull quote */
+.pullquote {
+    margin: 2rem 0;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    border-left: 10px solid var(--pink);
+}
+
+.pullquote p {
+    font-size: clamp(1.25rem, 1.5vw + 1rem, 1.75rem);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.pullquote footer {
+    margin-top: 0.75rem;
+}
+
+/* Numbered cards: the 7 principles, Norman's concepts */
+.card-list {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    counter-reset: card;
+}
+
+@media (min-width: 48rem) {
+    .card-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.card-list > li {
+    max-width: none;
+    padding: 1.25rem;
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-hard);
+    background: var(--paper);
+    counter-increment: card;
+}
+
+.content .card-list > li + li {
+    margin-top: 0;
+}
+
+.card-list h3 {
+    margin-top: 0;
+}
+
+.card-list h3::before {
+    content: counter(card, decimal-leading-zero) " ";
+    color: var(--pink);
+}
+
+.card-list .on-web {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 2px dashed var(--ink);
+}
+
+/* Code */
+code,
+kbd,
+pre {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:not(pre) > code {
+    padding: 0.1em 0.35em;
+    background: var(--paper-2);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+}
+
+kbd {
+    padding: 0.1em 0.4em;
+    border: 2px solid var(--ink);
+    border-bottom-width: 4px;
+    background: var(--paper);
+    font-size: 0.875em;
+}
+
+/* Long lines wrap instead of scrolling sideways, so code reflows on phones */
+pre {
+    padding: 1.25rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 2;
+}
+
+/* Do / Don't examples. The caption text carries the meaning, not the color. */
+.compare {
+    display: grid;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+@media (min-width: 48rem) {
+    .compare {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.example {
+    display: flex;
+    flex-direction: column;
+    margin: 1.5rem 0;
+    border: 3px solid var(--ink);
+}
+
+.compare .example {
+    margin: 0;
+}
+
+.example figcaption {
+    padding: 0.5rem 1.25rem;
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.example pre {
+    flex-grow: 1;
+}
+
+.example--dont {
+    border-style: dashed;
+}
+
+.example--dont figcaption {
+    background: var(--pink);
+    color: var(--paper);
+}
+
+/* Data tables. The wrapper scrolls sideways on narrow screens and can
+   take keyboard focus so it can be scrolled without a mouse. */
+.table-wrap {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    border: 3px solid var(--ink);
+}
+
+.zine-table {
+    width: 100%;
+    min-width: 30rem;
+    border-collapse: collapse;
+    background: var(--paper);
+}
+
+.zine-table caption {
+    padding: 0.75rem;
+    border-bottom: 3px solid var(--ink);
+    background: var(--yellow);
+    font-weight: 700;
+    text-align: left;
+}
+
+/* Keeps the caption text in view while the table scrolls sideways */
+.zine-table caption span {
+    display: inline-block;
+    position: sticky;
+    left: 0.75rem;
+    max-width: calc(100vw - 5rem);
+}
+
+.zine-table code {
+    overflow-wrap: normal;
+    white-space: nowrap;
+}
+
+.zine-table th,
+.zine-table td {
+    padding: 0.625rem 0.75rem;
+    border: 2px solid var(--ink);
+    text-align: left;
+    vertical-align: top;
+}
+
+.zine-table thead th {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.zine-table tbody th {
+    background: var(--paper-2);
+}
+
+.zine-table tr > :first-child {
+    border-left: 0;
+}
+
+.zine-table tr > :last-child {
+    border-right: 0;
+}
+
+.zine-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.swatch {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 0.5rem;
+    border: 2px solid var(--ink);
+    vertical-align: middle;
+}
+
+/* Demo form */
+.zine-form {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 36rem;
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-hard);
+    background: var(--paper);
+}
+
+.zine-form label,
+.zine-form legend {
+    font-weight: 700;
+}
+
+.zine-form .field > label {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.zine-form .hint {
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+}
+
+.zine-form input[type="text"],
+.zine-form input[type="email"],
+.zine-form textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 3px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.zine-form fieldset {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.zine-form .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    font-weight: 400;
+}
+
+.zine-form input[type="radio"],
+.zine-form input[type="checkbox"] {
+    width: 1.375rem;
+    height: 1.375rem;
+    accent-color: var(--ink);
+}
+
+.form-status:not(:empty) {
+    padding: 0.75rem 1rem;
+    border: 3px solid var(--ink);
+    background: var(--yellow);
+    font-weight: 700;
+}
+
+/* Sources and next-page link */
+.sources {
+    padding-left: 1.5rem;
+    list-style: decimal;
+}
+
+.sources li {
+    overflow-wrap: anywhere;
+}
+
+.next-page {
+    margin-top: 3rem;
 }
 
 /* Skip link sits above the page and drops down when focused */

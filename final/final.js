@@ -31,3 +31,16 @@ document.addEventListener("keydown", (event) => {
     openMenu.open = false;
     openMenu.querySelector("summary").focus();
 });
+
+// 3. Demo form (How page): shows a confirmation in the role="status"
+//    message so screen readers announce it. Nothing is sent anywhere.
+const demoForm = document.querySelector("#demo-form");
+const demoStatus = document.querySelector("#demo-status");
+
+if (demoForm && demoStatus) {
+    demoForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = demoForm.elements.name.value.trim();
+        demoStatus.textContent = `Thanks, ${name}. This is a demo, so nothing was sent.`;
+    });
+}

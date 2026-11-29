@@ -1,27 +1,24 @@
 <!doctype html>
 <html lang="en" data-theme="zine">
     <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta
             name="description"
-            content="Why universal design matters: part of Design for Everybody, a zine-style guide to universal design."
-        />
+            content="Why universal design matters: part of Design for Everybody, a zine-style guide to universal design.">
         <title>Why universal design matters - Design for Everybody</title>
-        <link rel="icon" href="data:," />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="icon" href="data:,">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link
             href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400..700&display=swap"
-            rel="stylesheet"
-        />
+            rel="stylesheet">
         <link
             href="https://cdn.jsdelivr.net/npm/daisyui@5"
             rel="stylesheet"
-            type="text/css"
-        />
+            type="text/css">
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-        <link href="final.css" rel="stylesheet" />
+        <link href="final.css" rel="stylesheet">
     </head>
     <body>
         <!-- HEADER START -->
@@ -57,8 +54,7 @@
                                 <path
                                     stroke-linecap="square"
                                     stroke-width="3"
-                                    d="M4 6h16M4 12h16M4 18h16"
-                                />
+                                    d="M4 6h16M4 12h16M4 18h16" />
                             </svg>
                             Menu
                         </summary>
@@ -93,44 +89,471 @@
         <!-- HEADER END -->
 
         <main id="main" tabindex="-1">
-            <div class="border-b-[3px] border-base-content bg-primary ">
+            <div class="border-b-[3px] border-base-content bg-primary">
                 <div class="mx-auto max-w-6xl px-4 py-12 md:py-16">
-                    <p class="sticker mb-6">Make the case</p>
+                    <p class="sticker sticker--pink mb-6">Make the case</p>
                     <h1 class="poster-title">Why universal design matters</h1>
-                    <p class="mt-6 max-w-2xl text-lg md:text-xl">Universal design isn't charity. It's about who actually uses the web, the law, good business, and the next wave of innovation.</p>
+                    <p class="mt-6 max-w-2xl text-lg md:text-xl">
+                        Universal design isn't charity work or a nice extra.
+                        It decides whether millions of people can use what you
+                        build. Here are six arguments you can take to your
+                        team, your client or your boss.
+                    </p>
                 </div>
             </div>
-            <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-2">
-                <section aria-labelledby="s1" class="zine-box bg-base-100 p-6">
-                    <h2 id="s1" class="text-2xl uppercase">Who's actually on the web</h2>
-                    <p class="mt-2">Range of web users and how common disability is.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
-                <section aria-labelledby="s2" class="zine-box bg-base-100 p-6">
-                    <h2 id="s2" class="text-2xl uppercase">Disability is something everyone experiences</h2>
-                    <p class="mt-2">Permanent, temporary and situational disability. Aging users.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
-                <section aria-labelledby="s3" class="zine-box bg-base-100 p-6">
-                    <h2 id="s3" class="text-2xl uppercase">It's the law</h2>
-                    <p class="mt-2">The ADA, Sections 504 and 508, and what colleges are required to do.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
-                <section aria-labelledby="s4" class="zine-box bg-base-100 p-6">
-                    <h2 id="s4" class="text-2xl uppercase">It's good business</h2>
-                    <p class="mt-2">More users, better SEO and mobile, and the curb-cut effect.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
-                <section aria-labelledby="s5" class="zine-box bg-base-100 p-6">
-                    <h2 id="s5" class="text-2xl uppercase">Disabled people drive innovation</h2>
-                    <p class="mt-2">Haben Girma and the BVI trail-navigation app.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
-                <section aria-labelledby="s6" class="zine-box bg-base-100 p-6">
-                    <h2 id="s6" class="text-2xl uppercase">The web changes from the bottom up</h2>
-                    <p class="mt-2">CSS Zen Garden, web standards and HTML5, and UD is next.</p>
-                    <p class="mt-2 italic">Coming soon.</p>
-                </section>
+
+            <div class="page-grid mx-auto max-w-6xl px-4 py-10 md:py-14">
+                <nav class="toc" aria-labelledby="toc-heading">
+                    <h2 id="toc-heading">On this page</h2>
+                    <ol>
+                        <li><a href="#who">Who's actually on the web</a></li>
+                        <li><a href="#everyone">Everyone hits a barrier</a></li>
+                        <li><a href="#failing">The web is failing them</a></li>
+                        <li><a href="#law">It's the law</a></li>
+                        <li><a href="#business">It's good business</a></li>
+                        <li><a href="#innovation">Disabled people drive innovation</a></li>
+                        <li><a href="#grassroots">The web changes from the bottom up</a></li>
+                        <li><a href="#sources">Sources</a></li>
+                    </ol>
+                </nav>
+
+                <div class="content">
+                    <section id="who">
+                        <h2>Who's actually on the web</h2>
+                        <p class="lead">
+                            When you picture "the user", you probably picture
+                            someone like you. The real audience is much wider.
+                        </p>
+                        <ul class="stat-row">
+                            <li class="stat">
+                                <strong class="stat__num">1 in 4</strong>
+                                <span>U.S. adults reported having a disability in 2022.</span>
+                                <span class="stat__src">CDC</span>
+                            </li>
+                            <li class="stat">
+                                <strong class="stat__num">70 million+</strong>
+                                <span>American adults. That is how many people 1 in 4 means.</span>
+                                <span class="stat__src">CDC</span>
+                            </li>
+                            <li class="stat">
+                                <strong class="stat__num">1.3 billion</strong>
+                                <span>people worldwide experience significant disability. That is 1 in 6 of us.</span>
+                                <span class="stat__src">World Health Organization</span>
+                            </li>
+                        </ul>
+                        <p>
+                            Disability is not one thing. The
+                            <abbr title="World Wide Web Consortium">W3C</abbr>
+                            groups the barriers people meet online into five
+                            areas: auditory, cognitive, physical, speech and
+                            visual. Many of these are invisible. You can't
+                            tell from your analytics who is using a screen
+                            reader, who has zoomed the page to 200%, or who
+                            can't use a mouse. The
+                            <a href="what.html#disabilities">What page</a>
+                            goes through each area.
+                        </p>
+                        <p>
+                            The numbers also grow with age. The WHO says the
+                            count is rising because people are living longer,
+                            and the generation that grew up online will keep
+                            using the web as their eyesight, hearing and
+                            hands change.
+                        </p>
+                    </section>
+
+                    <section id="everyone">
+                        <h2>Everyone hits a barrier</h2>
+                        <p>
+                            If 1 in 4 still sounds like "other people", look at
+                            it another way. A disability can be permanent,
+                            temporary or situational. Microsoft's Inclusive
+                            Design toolkit calls this the persona spectrum:
+                            the same barrier shows up for very different
+                            reasons.
+                        </p>
+                        <div class="table-wrap" role="region" aria-labelledby="spectrum-caption" tabindex="0">
+                            <table class="zine-table">
+                                <caption id="spectrum-caption"><span>One barrier, three kinds of people (after Microsoft's persona spectrum)</span></caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Ability</th>
+                                        <th scope="col">Permanent</th>
+                                        <th scope="col">Temporary</th>
+                                        <th scope="col">Situational</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Touch</th>
+                                        <td>Has one arm</td>
+                                        <td>Has a broken arm</td>
+                                        <td>Is holding a baby</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">See</th>
+                                        <td>Is blind</td>
+                                        <td>Has a cataract</td>
+                                        <td>Is a distracted driver</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Hear</th>
+                                        <td>Is deaf</td>
+                                        <td>Has an ear infection</td>
+                                        <td>Is working in a loud bar</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Speak</th>
+                                        <td>Is non-verbal</td>
+                                        <td>Has laryngitis</td>
+                                        <td>Has a heavy accent</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>
+                            A button that works with one hand helps all three
+                            people in the first row. Captions help all three in
+                            the third. When you design for the permanent case,
+                            you cover the temporary and situational ones for
+                            free.
+                        </p>
+                        <p>
+                            You will be in this table at some point. Maybe it
+                            is a cracked phone screen, a sprained wrist or a
+                            lecture hall where you can't turn the sound on.
+                            Later it will be age. Designing for everybody
+                            includes designing for yourself in a few years.
+                        </p>
+                    </section>
+
+                    <section id="failing">
+                        <h2>The web is failing them</h2>
+                        <p>
+                            Every year WebAIM runs an automated accessibility
+                            check on the home pages of the top one million
+                            websites. The 2026 results are bad, and they got
+                            worse than the year before.
+                        </p>
+                        <ul class="stat-row">
+                            <li class="stat">
+                                <strong class="stat__num">95.9%</strong>
+                                <span>of home pages had accessibility failures a machine could detect.</span>
+                                <span class="stat__src">WebAIM Million, 2026</span>
+                            </li>
+                            <li class="stat">
+                                <strong class="stat__num">56</strong>
+                                <span>errors on the average home page, up from 51 in 2025.</span>
+                                <span class="stat__src">WebAIM Million, 2026</span>
+                            </li>
+                            <li class="stat">
+                                <strong class="stat__num">6</strong>
+                                <span>kinds of mistake cause 96% of all the errors found.</span>
+                                <span class="stat__src">WebAIM Million, 2026</span>
+                            </li>
+                        </ul>
+                        <p>
+                            Look at what those six mistakes are. None of them
+                            needs a new framework or a big budget to fix.
+                        </p>
+                        <div class="table-wrap" role="region" aria-labelledby="million-caption" tabindex="0">
+                            <table class="zine-table">
+                                <caption id="million-caption"><span>The six most common failures on the top million home pages (WebAIM, 2026)</span></caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Failure</th>
+                                        <th scope="col">Home pages with it</th>
+                                        <th scope="col">Who it blocks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Low contrast text</th>
+                                        <td>83.9%</td>
+                                        <td>People with low vision, and anyone outdoors</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Images with no alt text</th>
+                                        <td>53.1%</td>
+                                        <td>Screen reader users</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Form fields with no label</th>
+                                        <td>51%</td>
+                                        <td>Screen reader and voice control users</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Empty links</th>
+                                        <td>46.3%</td>
+                                        <td>Screen reader users, who hear only "link"</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Empty buttons</th>
+                                        <td>30.6%</td>
+                                        <td>Screen reader users, who hear only "button"</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">No page language set</th>
+                                        <td>13.5%</td>
+                                        <td>Screen reader users, who get the wrong pronunciation</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>
+                            Those are only the problems software can catch.
+                            WebAIM points out that the real share of fully
+                            accessible home pages is lower than its numbers
+                            suggest. The fixes for all six are on the
+                            <a href="how.html">How page</a>.
+                        </p>
+                    </section>
+
+                    <section id="law">
+                        <h2>It's the law</h2>
+                        <p>
+                            In the United States, access for disabled people is
+                            a civil right, and the law has been catching up
+                            with the web.
+                        </p>
+                        <dl>
+                            <dt>Section 504 of the Rehabilitation Act (1973)</dt>
+                            <dd>
+                                Bans discrimination against disabled people by
+                                any program that receives federal money. That
+                                includes almost every college and university.
+                            </dd>
+                            <dt>Americans with Disabilities Act (1990)</dt>
+                            <dd>
+                                The <abbr title="Americans with Disabilities Act">ADA</abbr>
+                                covers state and local government (Title II)
+                                and businesses open to the public (Title III).
+                                It was written before the web existed, but
+                                courts have applied it to websites and apps.
+                                In <cite>Robles v. Domino's Pizza</cite> (2019),
+                                a blind customer who couldn't order with his
+                                screen reader was allowed to sue, and the
+                                Supreme Court declined to step in.
+                            </dd>
+                            <dt>Section 508 of the Rehabilitation Act (strengthened in 1998)</dt>
+                            <dd>
+                                Requires federal agencies to make their
+                                websites, software and documents accessible.
+                            </dd>
+                            <dt>The 2024 ADA Title II web rule</dt>
+                            <dd>
+                                The Department of Justice now names a specific
+                                standard for state and local government
+                                websites and mobile apps:
+                                <abbr title="Web Content Accessibility Guidelines">WCAG</abbr>
+                                2.1, Level AA. Larger governments must comply
+                                by <time datetime="2027-04-26">April 26, 2027</time>
+                                and smaller ones by
+                                <time datetime="2028-04-26">April 26, 2028</time>.
+                                Public universities fall under Title II, so
+                                this covers the sites we use at CU Boulder.
+                            </dd>
+                        </dl>
+                        <p>
+                            The law sets the minimum. A site can pass a legal
+                            checklist and still be miserable to use. Universal
+                            design aims higher, and a site built that way
+                            usually clears the legal bar on the way.
+                        </p>
+                    </section>
+
+                    <section id="business">
+                        <h2>It's good business</h2>
+                        <p>
+                            If the ethical and legal arguments don't land with
+                            your client, the money argument might.
+                        </p>
+                        <h3>A market most companies ignore</h3>
+                        <p>
+                            The American Institutes for Research estimated that
+                            working-age Americans with disabilities have about
+                            <strong>$490 billion</strong> in disposable income
+                            after taxes. A checkout form that doesn't work
+                            with a keyboard turns those customers away, and
+                            they go to a competitor whose form does work.
+                        </p>
+                        <h3>The curb-cut effect</h3>
+                        <p>
+                            In 1972, disabled activists in Berkeley, California
+                            pushed the city into installing its first official
+                            curb cut, a small ramp from the sidewalk to the
+                            street. It was built for wheelchair users. Then
+                            everybody else started using it: parents with
+                            strollers, travelers with suitcases, delivery
+                            workers with carts, kids on skateboards. Angela
+                            Glover Blackwell named this the curb-cut effect:
+                            something designed for the people facing the
+                            biggest barrier ends up helping everyone.
+                        </p>
+                        <p>The web has its own curb cuts:</p>
+                        <ul>
+                            <li>
+                                <strong>Captions</strong> were made for deaf
+                                viewers. Now people use them on the bus, in
+                                the library and while learning a language.
+                            </li>
+                            <li>
+                                <strong>High contrast</strong> helps people
+                                with low vision. It also helps anyone reading
+                                a phone in sunlight.
+                            </li>
+                            <li>
+                                <strong>Keyboard support</strong> is essential
+                                for people who can't use a mouse. Power users
+                                love it too.
+                            </li>
+                            <li>
+                                <strong>Semantic headings and alt text</strong>
+                                guide screen readers. Search engines read
+                                pages the same way, so the same markup improves
+                                your search ranking.
+                            </li>
+                        </ul>
+                        <h3>Cheaper now than later</h3>
+                        <p>
+                            Building access in from the first sketch costs
+                            little. Rebuilding a finished product after a
+                            complaint costs a lot. That is the whole idea of
+                            universal design: get it right once, for everyone,
+                            so that nobody needs a special version later.
+                        </p>
+                    </section>
+
+                    <section id="innovation">
+                        <h2>Disabled people drive innovation</h2>
+                        <p>
+                            Designing around a hard constraint forces new
+                            ideas, and those ideas spread.
+                        </p>
+                        <ul>
+                            <li>
+                                <strong>Audiobooks</strong> began in the 1930s
+                                as "talking books", recorded for blind readers
+                                through a Library of Congress program.
+                            </li>
+                            <li>
+                                <strong>Captions</strong> started as a service
+                                for deaf and hard of hearing viewers and are
+                                now built into nearly every video platform.
+                            </li>
+                            <li>
+                                <strong>Curb cuts</strong> changed how every
+                                city builds a sidewalk.
+                            </li>
+                        </ul>
+                        <p>
+                            Haben Girma, the first Deafblind person to graduate
+                            from Harvard Law School, makes this argument for a
+                            living. She is a disability rights lawyer, and her
+                            talk "Disabled People Drive Innovation" treats
+                            disability as an opportunity to invent, not a
+                            problem to pity. In conversation, people type on a
+                            keyboard and she reads their words on a braille
+                            display, a setup that exists only because someone
+                            designed around a barrier.
+                        </p>
+                        <p>
+                            We saw the same thing in class. Larissa Schwartz,
+                            a PhD student at CU Boulder's ATLAS Institute,
+                            showed us a mobile app she designed so that blind
+                            and visually impaired hikers can guide themselves
+                            along a trail on their own. Nobody builds that by
+                            asking what the average user wants.
+                        </p>
+                        <p>
+                            The disability rights movement has a slogan for how
+                            to do this well: <q>Nothing about us without us.</q>
+                            Design with disabled people, test with them, and
+                            listen to them.
+                        </p>
+                    </section>
+
+                    <section id="grassroots">
+                        <h2>The web changes from the bottom up</h2>
+                        <p>
+                            The biggest shifts in web design did not come from
+                            a law or a company. They came from designers and
+                            developers who decided the old way was not good
+                            enough.
+                        </p>
+                        <ul>
+                            <li>
+                                <strong>Code.</strong> In 1998 a group of
+                                developers started the Web Standards Project
+                                and pressured browser makers into supporting
+                                the same HTML and CSS. Before that, a page
+                                that worked in one browser often broke in
+                                another.
+                            </li>
+                            <li>
+                                <strong>Design.</strong> In 2003 Dave Shea
+                                launched CSS Zen Garden: one HTML file,
+                                restyled by hundreds of designers. It showed
+                                that standards-based design could be
+                                beautiful, and it helped end the era of
+                                table-based layouts.
+                            </li>
+                            <li>
+                                <strong>Content.</strong> HTML5 gave us
+                                elements like
+                                <code>&lt;nav&gt;</code>,
+                                <code>&lt;main&gt;</code> and
+                                <code>&lt;article&gt;</code>, and developers
+                                made semantic markup the normal way to write a
+                                page.
+                            </li>
+                        </ul>
+                        <p>
+                            Universal design is the next shift, and it is ours
+                            to make. The person who invented the web already
+                            told us what it was for.
+                        </p>
+                        <blockquote class="pullquote">
+                            <p>
+                                The power of the Web is in its universality.
+                                Access by everyone regardless of disability is
+                                an essential aspect.
+                            </p>
+                            <footer>
+                                Tim Berners-Lee, inventor of the World Wide Web
+                            </footer>
+                        </blockquote>
+                        <p>
+                            Nobody has to give you permission. Write the alt
+                            text, check the contrast, test with a keyboard, and
+                            push back when someone says there's no time for it.
+                        </p>
+                    </section>
+
+                    <section id="sources">
+                        <h2>Sources</h2>
+                        <ol class="sources">
+                            <li>Centers for Disease Control and Prevention. <a href="https://www.cdc.gov/media/releases/2024/s0716-Adult-disability.html">CDC Data Shows Over 70 Million U.S. Adults Reported Having a Disability</a> (2024).</li>
+                            <li>World Health Organization. <a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health">Disability fact sheet</a> (2023).</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/people-use-web/abilities-barriers/">Diverse Abilities and Barriers</a>.</li>
+                            <li>Microsoft. <a href="https://inclusive.microsoft.design/">Inclusive Design</a> toolkit.</li>
+                            <li>WebAIM. <a href="https://webaim.org/projects/million/">The WebAIM Million: the 2026 report on the accessibility of the top 1,000,000 home pages</a>.</li>
+                            <li>U.S. Department of Justice. <a href="https://www.ada.gov/resources/2024-03-08-web-rule/">Fact Sheet: New Rule on the Accessibility of Web Content and Mobile Apps Provided by State and Local Governments</a>.</li>
+                            <li>Supreme Court of the United States. <a href="https://www.supremecourt.gov/docket/docketfiles/html/public/18-1539.html">Docket for No. 18-1539, Domino's Pizza, LLC v. Guillermo Robles</a> (petition denied October 7, 2019).</li>
+                            <li>3Play Media. <cite>2014 Roadmap to Web Accessibility in Higher Education</cite> (course reading).</li>
+                            <li>American Institutes for Research. <a href="https://www.air.org/resource/report/hidden-market-purchasing-power-working-age-adults-disabilities">A Hidden Market: The Purchasing Power of Working-Age Adults With Disabilities</a> (2018).</li>
+                            <li>Angela Glover Blackwell. <a href="https://ssir.org/articles/entry/the_curb_cut_effect">The Curb-Cut Effect</a>. <cite>Stanford Social Innovation Review</cite> (2017).</li>
+                            <li>Library of Congress, National Library Service for the Blind and Print Disabled. <a href="https://www.loc.gov/nls/who-we-are/history/">History</a>.</li>
+                            <li>Haben Girma. <a href="https://habengirma.com/">habengirma.com</a>, and her keynote "Disabled People Drive Innovation" (course guest lecture).</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">Introduction to Web Accessibility</a> (Tim Berners-Lee quote).</li>
+                            <li>Dave Shea. <a href="https://www.csszengarden.com/">CSS Zen Garden</a>.</li>
+                            <li>Jeffrey Zeldman. <cite>Designing with Web Standards</cite>, 3rd edition (course reading).</li>
+                        </ol>
+                        <p class="next-page">
+                            <a href="what.html" class="btn btn-neutral btn-lg rounded-none">Next: what universal design is</a>
+                        </p>
+                    </section>
+                </div>
             </div>
         </main>
 
