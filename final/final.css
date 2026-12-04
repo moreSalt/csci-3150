@@ -1,12 +1,22 @@
 /*
- * "Design for Everybody" zine theme for the final project.
- * Every text/background pair below meets WCAG AA (ratios noted).
+ * "Design for Everybody" theme for the final project.
+ *
+ * How the styling is split:
+ *   daisyUI    the navbar, menu, dropdown and buttons
+ *   Tailwind   utility classes that lay out the header, footer, page
+ *              bands and home page
+ *   this file  the theme, and everything inside the main content
+ *
+ * Every text/background pair meets WCAG AA (ratios noted).
  *   ink   #14110f on paper #fdf6e3  17.4:1
  *   ink   on yellow #ffd400          13.1:1
  *   paper on pink   #c4005a           5.6:1
  *   paper on blue   #1e40ff           6.0:1
  */
-[data-theme="zine"] {
+
+/* daisyUI reads its colors and shapes from these variables, so setting
+   them under the theme name restyles its components. */
+[data-theme="everybody"] {
     color-scheme: light;
 
     --ink: #14110f;
@@ -18,7 +28,6 @@
 
     --color-base-100: var(--paper);
     --color-base-200: var(--paper-2);
-    --color-base-300: #e9dbb6;
     --color-base-content: var(--ink);
     --color-primary: var(--yellow);
     --color-primary-content: var(--ink);
@@ -28,21 +37,10 @@
     --color-accent-content: var(--paper);
     --color-neutral: var(--ink);
     --color-neutral-content: var(--paper);
-    --color-info: var(--blue);
-    --color-info-content: var(--paper);
-    --color-success: #1f6b3a;
-    --color-success-content: var(--paper);
-    --color-warning: var(--yellow);
-    --color-warning-content: var(--ink);
-    --color-error: #b3261e;
-    --color-error-content: var(--paper);
 
-    --radius-selector: 0;
-    --radius-field: 0;
-    --radius-box: 0;
+    --radius-field: 0; /* square buttons */
     --border: 3px;
-    --depth: 0;
-    --noise: 0;
+    --depth: 0; /* no 3D shading on buttons */
 
     --font-display: "Archivo Black", "Arial Black", sans-serif;
     --font-body: "Space Grotesk", system-ui, sans-serif;
@@ -57,20 +55,26 @@ body {
     line-height: 1.6;
 }
 
+/* Archivo Black has one weight. Asking for 900 keeps headings heavy if
+   the font fails to load, and font-synthesis stops the browser from
+   faking an even bolder version when it does load. */
 h1,
 h2,
 h3,
 .font-display {
     font-family: var(--font-display);
-    font-weight: 400; /* Archivo Black only has one weight */
+    font-weight: 900;
+    font-synthesis: none;
     line-height: 1.05;
     letter-spacing: -0.01em;
+    text-wrap: balance; /* no single word left alone on the last line */
 }
 
 /* Fluid poster headline: 2.25rem on small phones up to 6rem on wide screens */
 .poster-title {
     font-size: clamp(2.25rem, 9vw + 0.5rem, 6rem);
     text-transform: uppercase;
+    overflow-wrap: anywhere;
 }
 
 .section-title {
@@ -79,7 +83,7 @@ h3,
 }
 
 /* Links: underlined so they never rely on color alone */
-main a:not(.btn):not(.zine-card) {
+main a:not(.btn):not(.ink-card) {
     color: var(--blue);
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -93,37 +97,65 @@ main a:not(.btn):not(.zine-card) {
     box-shadow: 0 0 0 3px var(--paper);
 }
 
-/* Thick-bordered box with a hard offset shadow */
-.zine-box {
+/* ---------- Boxes and buttons ---------- */
+
+/* Thick border with a hard offset shadow: the look of every box */
+.ink-box,
+.ink-card,
+.toc,
+.stat,
+.card-list > li,
+.ink-form,
+.figure,
+.takeaway {
     border: 3px solid var(--ink);
     box-shadow: var(--shadow-hard);
 }
 
-.zine-card {
+.ink-card {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
     padding: 1.5rem;
-    border: 3px solid var(--ink);
-    box-shadow: var(--shadow-hard);
-    text-decoration: none;
     transition:
         transform 0.15s ease,
         box-shadow 0.15s ease;
 }
 
-.zine-card:hover,
-.zine-card:focus-visible {
+.ink-card:hover,
+.ink-card:focus-visible {
     transform: translate(-3px, -3px);
     box-shadow: 9px 9px 0 var(--ink);
 }
 
-.zine-card .card-cta {
+.ink-card .card-cta {
     margin-top: auto;
     font-weight: 700;
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
+}
+
+/* Every button in the page body gets the same border, shadow and lift */
+main .btn {
+    border-color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+main .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* Menu links: yellow on hover, and roomy enough to tap in the phone menu */
+[data-theme="everybody"] .menu a:hover {
+    background: var(--yellow);
+    color: var(--ink);
+}
+
+.dropdown-content a {
+    padding-block: 0.625rem;
+    font-weight: 700;
 }
 
 /* Tilted sticker label */
@@ -137,6 +169,7 @@ main a:not(.btn):not(.zine-card) {
     font-size: 0.875rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    text-wrap: balance;
     transform: rotate(-3deg);
 }
 
@@ -157,66 +190,6 @@ main a:not(.btn):not(.zine-card) {
     padding: 0 0.1em;
 }
 
-/* Halftone dots: decoration only */
-.halftone {
-    background-image: radial-gradient(var(--ink) 1.2px, transparent 1.2px);
-    background-size: 12px 12px;
-}
-
-/* Scrolling ticker of slogans: decoration, hidden from screen readers.
-   It stays still until final.js adds .is-running, and the Pause button
-   removes that class again (WCAG 2.2.2 Pause, Stop, Hide). */
-.ticker-wrap {
-    position: relative;
-}
-
-.ticker {
-    overflow: hidden;
-    white-space: nowrap;
-    border-block: 3px solid var(--ink);
-    background: var(--ink);
-    color: var(--yellow);
-}
-
-.ticker__track {
-    display: inline-block;
-    padding: 0.75rem 0;
-}
-
-.ticker-wrap.is-running .ticker__track {
-    animation: ticker 30s linear infinite;
-}
-
-/* Sits on the right end of the banner; yellow on ink is 13.1:1 */
-.ticker-toggle {
-    position: absolute;
-    inset-block: 0;
-    right: 0;
-    min-width: 2.75rem;
-    padding: 0 1rem;
-    border: 3px solid var(--ink);
-    background: var(--yellow);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 0.875rem;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.ticker-toggle:focus-visible {
-    outline-offset: -7px;
-    box-shadow: none;
-}
-
-@keyframes ticker {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        transform: translateX(-50%);
-    }
-}
-
 /* ---------- Content pages (Why, What, How, Behind this site) ---------- */
 
 /* Mobile first: one column. From 64rem up, the "On this page" list sits
@@ -227,23 +200,8 @@ main a:not(.btn):not(.zine-card) {
     gap: 2.5rem;
 }
 
-@media (min-width: 64rem) {
-    .page-grid {
-        grid-template-columns: 16rem minmax(0, 1fr);
-        gap: 3.5rem;
-        align-items: start;
-    }
-
-    .toc {
-        position: sticky;
-        top: 1.5rem;
-    }
-}
-
 .toc {
     padding: 1.25rem;
-    border: 3px solid var(--ink);
-    box-shadow: var(--shadow-hard);
     background: var(--paper);
 }
 
@@ -253,13 +211,67 @@ main a:not(.btn):not(.zine-card) {
     text-transform: uppercase;
 }
 
-.toc a {
-    display: block;
-    padding: 0.45rem 0;
+/* Numbered 01, 02... to match the numbers on the section headings */
+.toc ol {
+    padding-left: 2.25rem;
+    list-style: decimal-leading-zero;
+}
+
+.toc li::marker {
+    color: var(--pink);
     font-weight: 700;
 }
 
-.content section {
+.toc a {
+    display: block;
+    padding: 0.25rem 0;
+    font-weight: 700;
+}
+
+/* Tablets: the list is wide and short, so it runs in two columns */
+@media (min-width: 40rem) {
+    .toc ol {
+        columns: 2;
+        column-gap: 3rem;
+    }
+
+    .toc li {
+        break-inside: avoid;
+    }
+
+    .toc a {
+        padding: 0.45rem 0;
+    }
+}
+
+@media (min-width: 64rem) {
+    .page-grid {
+        grid-template-columns: 16rem minmax(0, 1fr);
+        gap: 3.5rem;
+        align-items: start;
+    }
+
+    /* On a short window the list scrolls by itself, so its last links
+       are never cut off below the bottom of the screen. */
+    .toc {
+        position: sticky;
+        top: 1.5rem;
+        max-height: calc(100vh - 3rem);
+        overflow-y: auto;
+    }
+
+    .toc ol {
+        columns: auto;
+    }
+}
+
+/* Sections are numbered 01, 02... by a CSS counter */
+.content {
+    counter-reset: section;
+}
+
+/* Links to a section or heading leave a little space above it */
+.content [id] {
     scroll-margin-top: 1.5rem;
 }
 
@@ -275,20 +287,30 @@ main a:not(.btn):not(.zine-card) {
     text-transform: uppercase;
 }
 
+.content section > h2::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero) " ";
+    color: var(--pink);
+}
+
 .content h3 {
     margin: 2rem 0 0.5rem;
-    font-size: 1.3125rem;
+    font-size: 1.5rem;
     line-height: 1.2;
 }
 
-/* Keep lines of running text to a readable length */
+/* Keep lines of running text to a readable length. In this font 52ch
+   comes to about 65 characters a line. */
 .content p,
-.content li,
-.content dd,
+.content ul:not([class]),
+.content ol:not([class]),
+.content dl,
 .content blockquote {
-    max-width: 68ch;
+    max-width: 52ch;
 }
 
+/* Tailwind's reset removes default spacing and bullets, so the content
+   area puts them back. */
 .content p + p,
 .content p + ul,
 .content p + ol,
@@ -312,7 +334,8 @@ main a:not(.btn):not(.zine-card) {
     list-style: decimal;
 }
 
-.content li + li {
+.content ul:not([class]) > li + li,
+.content ol:not([class]) > li + li {
     margin-top: 0.5rem;
 }
 
@@ -325,20 +348,37 @@ main a:not(.btn):not(.zine-card) {
     margin-top: 0;
 }
 
-.content strong {
-    font-weight: 700;
-}
-
 .lead {
     font-size: 1.25rem;
     font-weight: 500;
 }
 
-/* Big-number callouts */
+/* One-line summary of a section */
+.content .takeaway {
+    margin-block: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--yellow);
+    font-weight: 500;
+}
+
+/* Blue on yellow only just passes (4.5 to 1), so links in a takeaway
+   are ink. The underline still marks them as links. */
+main .takeaway a:not(.btn):not(.ink-card) {
+    color: var(--ink);
+}
+
+/* Link to the next page, at the end of each content page */
+.content .next-page {
+    max-width: none;
+    margin-top: 3rem;
+}
+
+/* ---------- Big-number callouts ---------- */
+
 .stat-row {
     display: grid;
     gap: 1.5rem;
-    margin: 1.5rem 0;
+    margin-bottom: 1.5rem;
 }
 
 @media (min-width: 40rem) {
@@ -347,23 +387,20 @@ main a:not(.btn):not(.zine-card) {
     }
 }
 
+/* Each box is a size container, so its number can scale with the box
+   (the cqi unit below) and never grows wider than it. */
 .stat {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
     padding: 1.25rem;
-    border: 3px solid var(--ink);
-    box-shadow: var(--shadow-hard);
     background: var(--yellow);
-}
-
-.content .stat + .stat {
-    margin-top: 0;
+    container-type: inline-size;
 }
 
 .stat__num {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 5vw + 1rem, 3.25rem);
+    font-size: clamp(1.75rem, 20cqi, 3.25rem);
     font-weight: 400;
     line-height: 1;
 }
@@ -371,11 +408,11 @@ main a:not(.btn):not(.zine-card) {
 .stat__src {
     margin-top: auto;
     font-size: 0.9375rem;
-    font-style: normal;
     font-weight: 700;
 }
 
-/* Pull quote */
+/* ---------- Pull quotes ---------- */
+
 .pullquote {
     margin: 2rem 0;
     padding: 0.25rem 0 0.25rem 1.25rem;
@@ -388,35 +425,41 @@ main a:not(.btn):not(.zine-card) {
     line-height: 1.35;
 }
 
-.pullquote footer {
+.pullquote figcaption {
     margin-top: 0.75rem;
 }
 
-/* Numbered cards: the 7 principles, Norman's concepts */
+/* ---------- Images ---------- */
+
+.figure {
+    max-width: 36rem;
+    margin: 1.5rem 0;
+    background: var(--paper);
+}
+
+.figure img {
+    width: 100%;
+}
+
+.figure figcaption {
+    padding: 0.5rem 1rem;
+    border-top: 3px solid var(--ink);
+    background: var(--paper-2);
+    font-size: 1rem;
+}
+
+/* ---------- Numbered cards: the seven principles, Norman's concepts ---------- */
+
 .card-list {
     display: grid;
     gap: 1.5rem;
-    margin-top: 1.5rem;
     counter-reset: card;
 }
 
-@media (min-width: 48rem) {
-    .card-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 .card-list > li {
-    max-width: none;
     padding: 1.25rem;
-    border: 3px solid var(--ink);
-    box-shadow: var(--shadow-hard);
     background: var(--paper);
     counter-increment: card;
-}
-
-.content .card-list > li + li {
-    margin-top: 0;
 }
 
 .card-list h3 {
@@ -434,7 +477,8 @@ main a:not(.btn):not(.zine-card) {
     border-top: 2px dashed var(--ink);
 }
 
-/* Code */
+/* ---------- Code ---------- */
+
 code,
 kbd,
 pre {
@@ -458,14 +502,19 @@ kbd {
 
 /* Long lines wrap instead of scrolling sideways, so code reflows on phones */
 pre {
+    margin: 1rem 0;
     padding: 1.25rem;
     background: var(--ink);
     color: var(--paper);
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    tab-size: 2;
+}
+
+@media (min-width: 40rem) {
+    pre {
+        font-size: 0.9375rem;
+    }
 }
 
 /* Do / Don't examples. The caption text carries the meaning, not the color. */
@@ -476,31 +525,32 @@ pre {
 }
 
 @media (min-width: 48rem) {
+    .card-list,
     .compare {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* An odd card left over at the end spans both columns */
+    .card-list > li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
     }
 }
 
 .example {
     display: flex;
     flex-direction: column;
-    margin: 1.5rem 0;
     border: 3px solid var(--ink);
-}
-
-.compare .example {
-    margin: 0;
 }
 
 .example figcaption {
     padding: 0.5rem 1.25rem;
     background: var(--yellow);
-    color: var(--ink);
     font-weight: 700;
 }
 
 .example pre {
     flex-grow: 1;
+    margin: 0;
 }
 
 .example--dont {
@@ -512,22 +562,31 @@ pre {
     color: var(--paper);
 }
 
-/* Data tables. The wrapper scrolls sideways on narrow screens and can
-   take keyboard focus so it can be scrolled without a mouse. */
+/* ---------- Data tables ---------- */
+
+/* Most tables wrap to fit. If one is still too wide, its wrapper scrolls
+   sideways, and final.js then makes the wrapper focusable so it can be
+   scrolled from the keyboard. */
 .table-wrap {
     margin: 1.5rem 0;
     overflow-x: auto;
     border: 3px solid var(--ink);
 }
 
-.zine-table {
+.ink-table {
     width: 100%;
-    min-width: 30rem;
     border-collapse: collapse;
     background: var(--paper);
+    font-size: 1rem;
 }
 
-.zine-table caption {
+@media (min-width: 40rem) {
+    .ink-table {
+        font-size: inherit;
+    }
+}
+
+.ink-table caption {
     padding: 0.75rem;
     border-bottom: 3px solid var(--ink);
     background: var(--yellow);
@@ -535,102 +594,126 @@ pre {
     text-align: left;
 }
 
-/* Keeps the caption text in view while the table scrolls sideways */
-.zine-table caption span {
+.ink-table code {
+    overflow-wrap: normal;
+    white-space: nowrap;
+}
+
+.ink-table th,
+.ink-table td {
+    padding: 0.625rem 0.75rem;
+    border: 2px solid var(--ink);
+    text-align: left;
+    vertical-align: top;
+    hyphens: manual;
+}
+
+.ink-table thead th {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.ink-table tbody th {
+    background: var(--paper-2);
+}
+
+/* The wrapper already draws the outside border */
+.ink-table tr > :first-child {
+    border-left: 0;
+}
+
+.ink-table tr > :last-child {
+    border-right: 0;
+}
+
+.ink-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+/* Four-column tables are too wide for a phone, so they scroll sideways.
+   The caption text and the row labels stay in view while they do. */
+.ink-table--wide {
+    min-width: 34rem;
+}
+
+.ink-table--wide caption span {
     display: inline-block;
     position: sticky;
     left: 0.75rem;
     max-width: calc(100vw - 5rem);
 }
 
-.zine-table code {
-    overflow-wrap: normal;
-    white-space: nowrap;
+.ink-table--wide tbody th {
+    position: sticky;
+    left: 0;
+    box-shadow: inset -2px 0 0 var(--ink);
 }
 
-.zine-table th,
-.zine-table td {
-    padding: 0.625rem 0.75rem;
-    border: 2px solid var(--ink);
-    text-align: left;
-    vertical-align: top;
+.table-hint {
+    font-size: 1rem;
+    font-weight: 700;
 }
 
-.zine-table thead th {
-    background: var(--ink);
-    color: var(--paper);
+@media (min-width: 40rem) {
+    .table-hint {
+        display: none;
+    }
 }
 
-.zine-table tbody th {
-    background: var(--paper-2);
-}
-
-.zine-table tr > :first-child {
-    border-left: 0;
-}
-
-.zine-table tr > :last-child {
-    border-right: 0;
-}
-
-.zine-table tbody tr:last-child > * {
-    border-bottom: 0;
-}
-
+/* Color samples on the Behind this site page. forced-color-adjust keeps
+   them visible in Windows high contrast mode. */
 .swatch {
     display: inline-block;
-    width: 1.5rem;
-    height: 1.5rem;
-    margin-right: 0.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: 0.625rem;
     border: 2px solid var(--ink);
     vertical-align: middle;
+    forced-color-adjust: none;
 }
 
-/* Demo form */
-.zine-form {
+/* ---------- Demo form ---------- */
+
+.ink-form {
     display: grid;
     gap: 1.25rem;
     max-width: 36rem;
     margin: 1.5rem 0;
     padding: 1.5rem;
-    border: 3px solid var(--ink);
-    box-shadow: var(--shadow-hard);
     background: var(--paper);
 }
 
-.zine-form label,
-.zine-form legend {
+.ink-form label,
+.ink-form legend {
     font-weight: 700;
 }
 
-.zine-form .field > label {
+.ink-form .field > label {
     display: block;
     margin-bottom: 0.25rem;
 }
 
-.zine-form .hint {
+.ink-form .hint {
     margin-bottom: 0.25rem;
     font-size: 1rem;
 }
 
-.zine-form input[type="text"],
-.zine-form input[type="email"],
-.zine-form textarea {
+.ink-form input[type="text"],
+.ink-form input[type="email"],
+.ink-form textarea {
     width: 100%;
     min-height: 2.75rem;
     padding: 0.5rem 0.75rem;
     border: 3px solid var(--ink);
     background: #fff;
-    color: var(--ink);
-    font: inherit;
 }
 
-.zine-form fieldset {
+.ink-form fieldset {
     display: grid;
     gap: 0.25rem;
 }
 
-.zine-form .choice {
+.ink-form .choice {
     display: flex;
     align-items: center;
     gap: 0.625rem;
@@ -638,11 +721,20 @@ pre {
     font-weight: 400;
 }
 
-.zine-form input[type="radio"],
-.zine-form input[type="checkbox"] {
+.ink-form input[type="radio"],
+.ink-form input[type="checkbox"] {
+    flex: none; /* keeps its size when the label wraps */
     width: 1.375rem;
     height: 1.375rem;
     accent-color: var(--ink);
+}
+
+/* An error is words under the field, marked with a bar, not just a color */
+.field-error:not(:empty) {
+    margin-top: 0.375rem;
+    padding-left: 0.625rem;
+    border-left: 6px solid var(--pink);
+    font-weight: 700;
 }
 
 .form-status:not(:empty) {
@@ -652,27 +744,15 @@ pre {
     font-weight: 700;
 }
 
-/* Sources and next-page link */
-.sources {
-    padding-left: 1.5rem;
-    list-style: decimal;
-}
-
-.sources li {
-    overflow-wrap: anywhere;
-}
-
-.next-page {
-    margin-top: 3rem;
-}
+/* ---------- Skip link and reduced motion ---------- */
 
 /* Skip link sits above the page and drops down when focused */
 .skip-link {
     position: absolute;
-    top: 0;
+    top: 0.5rem;
     left: 1rem;
     z-index: 100;
-    transform: translateY(-120%);
+    transform: translateY(-150%);
     transition: transform 0.2s;
 }
 
@@ -690,14 +770,9 @@ pre {
     }
 
     .sticker,
-    .sticker--pink,
-    .zine-card:hover,
-    .zine-card:focus-visible {
+    .ink-card:hover,
+    .ink-card:focus-visible,
+    main .btn:hover {
         transform: none;
-    }
-
-    /* The banner never moves here, so there is nothing to pause */
-    .ticker-toggle {
-        display: none;
     }
 }

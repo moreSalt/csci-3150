@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="zine">
+<html lang="en" data-theme="everybody">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta
             name="description"
-            content="How to build it: part of Design for Everybody, a zine-style guide to universal design.">
+            content="Semantic HTML, ARIA, forms, tables, video, legible CSS, mobile first, keyboard support and testing, with Do and Don’t code ready to copy.">
         <title>How to build it - Design for Everybody</title>
         <link rel="icon" href="data:,">
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,39 +14,34 @@
             href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400..700&display=swap"
             rel="stylesheet">
         <link
-            href="https://cdn.jsdelivr.net/npm/daisyui@5"
-            rel="stylesheet"
-            type="text/css">
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+            href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3"
+            rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
         <link href="final.css" rel="stylesheet">
     </head>
     <body>
-        <!-- HEADER START -->
-        <a href="#main" class="skip-link btn btn-neutral rounded-none"
+        <a href="#main" class="skip-link btn btn-neutral"
             >Skip to main content</a
         >
 
         <header class="border-b-[3px] border-base-content bg-base-100">
-            <nav
-                class="navbar mx-auto max-w-6xl px-4"
-                aria-labelledby="site-nav-heading"
-            >
-                <h2 id="site-nav-heading" class="sr-only">Site navigation</h2>
-                <div class="navbar-start w-auto grow">
+            <div class="navbar mx-auto max-w-6xl px-4">
+                <h2 class="navbar-start w-auto grow">
                     <a
                         href="index.html"
-                        class="font-display text-xl uppercase leading-none no-underline sm:text-2xl"
+                        class="font-display text-xl uppercase leading-none sm:text-2xl"
                         ><span class="bg-primary px-1">Design</span> for
                         Everybody</a
                     >
-                </div>
-                <div class="navbar-end w-auto">
+                </h2>
+                <nav class="navbar-end w-auto" aria-labelledby="site-nav-heading">
+                    <h2 id="site-nav-heading" class="sr-only">Main menu</h2>
                     <details class="dropdown dropdown-end lg:hidden">
-                        <summary class="btn btn-neutral" aria-label="Menu">
+                        <summary class="btn btn-neutral">
                             <svg
                                 aria-hidden="true"
-                                xmlns="http://www.w3.org/2000/svg"
-                                class="h-5 w-5"
+                                width="20"
+                                height="20"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
@@ -59,34 +54,29 @@
                             Menu
                         </summary>
                         <ul
-                            class="menu dropdown-content zine-box z-10 mt-3 w-60 bg-base-100 p-2 text-base"
+                            class="menu dropdown-content ink-box z-10 mt-3 w-60 bg-base-100 text-base"
                         >
-                            <!-- NAV ITEMS -->
                             <li><a href="index.html">Home</a></li>
                             <li><a href="why.html">Why</a></li>
                             <li><a href="what.html">What</a></li>
                             <li><a href="how.html" aria-current="page">How</a></li>
                             <li><a href="meta.html">Behind this site</a></li>
                             <li><a href="../index.html">&larr; Class portal</a></li>
-                            <!-- /NAV ITEMS -->
                         </ul>
                     </details>
                     <ul
                         class="menu menu-horizontal hidden gap-1 px-1 text-base font-bold lg:flex"
                     >
-                        <!-- NAV ITEMS -->
                         <li><a href="index.html">Home</a></li>
                         <li><a href="why.html">Why</a></li>
                         <li><a href="what.html">What</a></li>
                         <li><a href="how.html" aria-current="page">How</a></li>
                         <li><a href="meta.html">Behind this site</a></li>
                         <li><a href="../index.html">&larr; Class portal</a></li>
-                        <!-- /NAV ITEMS -->
                     </ul>
-                </div>
-            </nav>
+                </nav>
+            </div>
         </header>
-        <!-- HEADER END -->
 
         <main id="main" tabindex="-1">
             <div class="border-b-[3px] border-base-content bg-accent text-accent-content">
@@ -94,10 +84,9 @@
                     <p class="sticker mb-6">Get building</p>
                     <h1 class="poster-title">How to build it</h1>
                     <p class="mt-6 max-w-2xl text-lg md:text-xl">
-                        Universal design on the web is mostly ordinary HTML
-                        and CSS, written with care. These are the techniques,
-                        with code you can copy and working examples on this
-                        page.
+                    Universal design on the web is mostly ordinary HTML and
+                    CSS, written with care. This page covers the techniques,
+                    with code ready to copy and working examples.
                     </p>
                 </div>
             </div>
@@ -106,72 +95,59 @@
                 <nav class="toc" aria-labelledby="toc-heading">
                     <h2 id="toc-heading">On this page</h2>
                     <ol>
-                        <li><a href="#plan">Plan first</a></li>
+                        <li><a href="#plan">Plan with people</a></li>
                         <li><a href="#semantic">Semantic HTML</a></li>
                         <li><a href="#aria">ARIA, only when needed</a></li>
                         <li><a href="#forms">Accessible forms</a></li>
                         <li><a href="#tables">Data tables</a></li>
+                        <li><a href="#media">Video and audio</a></li>
                         <li><a href="#legible">Legible CSS</a></li>
-                        <li><a href="#responsive">Mobile-first layout</a></li>
+                        <li><a href="#responsive">Mobile first</a></li>
                         <li><a href="#keyboard">Keyboard and focus</a></li>
-                        <li><a href="#mobile">Mobile accessibility</a></li>
                         <li><a href="#test">Test it</a></li>
+                        <li><a href="#checklist">Before shipping</a></li>
                         <li><a href="#sources">Sources</a></li>
                     </ol>
                 </nav>
 
                 <div class="content">
                     <section id="plan">
-                        <h2>Plan first</h2>
+                        <h2>Plan with people</h2>
                         <p class="lead">
-                            The cheapest time to make a site work for everybody
-                            is before any code exists.
+                            Universal design starts before the code. Talk to disabled people
+                            about what gets in their way, and pay them for their time.
+                            Personas help a team remember them, but they don’t replace them.
                         </p>
                         <ul>
                             <li>
-                                <strong>Write personas that include disabled
-                                users.</strong> A persona is a made-up but
-                                realistic user you design for. If every
-                                persona has perfect vision and a new laptop,
-                                so will your design. Add someone who uses a
-                                screen reader and someone on an old phone with
-                                a slow connection.
+                                <strong>Personas:</strong> write at least two from the
+                                <a href="why.html#everyone">persona table on the Why page</a>,
+                                one permanent (a screen reader user) and one situational
+                                (someone holding a baby, with one thumb free).
                             </li>
                             <li>
-                                <strong>Sort out the information architecture.</strong>
-                                Decide what the pages are, what they are
-                                called and how they link together. A card sort
-                                with a few real people will tell you what
-                                labels make sense to them.
+                                <strong>Words first:</strong> write the headings, link text and
+                                alt text in the content, not at the end.
                             </li>
                             <li>
-                                <strong>Write the content before the layout.</strong>
-                                Headings, link text and alt text are content.
-                                If they are an afterthought, they will read
-                                like one.
-                            </li>
-                            <li>
-                                <strong>Sketch the phone layout first.</strong>
-                                A small screen forces you to decide what
-                                matters. The desktop layout can then add
-                                columns to something that already works.
+                                <strong>Phone first:</strong> sketch the phone layout, number
+                                the order <kbd>Tab</kbd> should move through it, and check the
+                                colors’ contrast before anything is built.
                             </li>
                         </ul>
                     </section>
-
                     <section id="semantic">
                         <h2>Semantic HTML</h2>
                         <p>
-                            Semantic HTML means choosing each element for what
-                            it means, not for how it looks. It is the most
-                            important technique on this page, because browsers
-                            and assistive technology already know what to do
-                            with the right element.
+                            Semantic HTML means choosing each element for what it means, not
+                            for how it looks. Browsers and assistive technology already know
+                            what to do with the right element. That makes it the most
+                            important technique on this page.
                         </p>
                         <h3>Use landmarks for the big regions</h3>
                         <div class="compare">
                             <figure class="example example--dont">
-                                <figcaption><span aria-hidden="true">✕</span> Don't: boxes with no meaning</figcaption>
+                                <figcaption><span aria-hidden="true">✕</span> Don’t: boxes with no meaning</figcaption>
 <pre><code>&lt;div class="top"&gt;
   &lt;div class="menu"&gt;...&lt;/div&gt;
 &lt;/div&gt;
@@ -187,20 +163,23 @@
 &lt;footer&gt;...&lt;/footer&gt;</code></pre>
                             </figure>
                         </div>
+                        <figure class="figure">
+                            <img src="img/regions.svg" width="480" height="360" alt="Diagram of a web page split into regions: a header across the top with the nav inside it, main on the left, an aside on the right and a footer across the bottom.">
+                            <figcaption>The regions of a typical page. Screen reader users can jump straight to any of them.</figcaption>
+                        </figure>
                         <h3>Headings are an outline, not a font size</h3>
                         <p>
-                            Screen reader users pull up a list of headings and
-                            jump straight to the part they want, the way you
-                            skim a page with your eyes. Use one
-                            <code>&lt;h1&gt;</code> for the page title, then
-                            <code>&lt;h2&gt;</code> for sections and
-                            <code>&lt;h3&gt;</code> inside those. Don't skip a
-                            level to get smaller text; change the size in CSS.
+                            Screen reader users pull up a list of headings and jump to the
+                            part they want. Use one <code>&lt;h1&gt;</code> for the page,
+                            <code>&lt;h2&gt;</code> for sections and <code>&lt;h3&gt;</code>
+                            inside those. Change sizes in CSS, never by skipping a level.
+                            A skipped level isn’t a WCAG failure, but it leaves a gap in the
+                            outline people navigate by.
                         </p>
                         <h3>Buttons do things, links go places</h3>
                         <div class="compare">
                             <figure class="example example--dont">
-                                <figcaption><span aria-hidden="true">✕</span> Don't: a div pretending to be a button</figcaption>
+                                <figcaption><span aria-hidden="true">✕</span> Don’t: a div pretending to be a button</figcaption>
 <pre><code>&lt;div class="btn" onclick="save()"&gt;
   Save
 &lt;/div&gt;</code></pre>
@@ -213,122 +192,108 @@
                             </figure>
                         </div>
                         <p>
-                            The real button can be reached with
-                            <kbd>Tab</kbd>, pressed with <kbd>Enter</kbd> or
-                            <kbd>Space</kbd>, and is announced as "Save,
-                            button". The div does none of that unless you
-                            rebuild it all by hand.
+                            The real button works with <kbd>Tab</kbd>, <kbd>Enter</kbd> and
+                            <kbd>Space</kbd> and is announced as “Save, button.” The div
+                            does none of that.
                         </p>
-                        <h3>Every image needs a decision about alt text</h3>
+                        <h3>Alt text, link text and language</h3>
                         <ul>
                             <li>
-                                If the image carries information, describe
-                                what it shows or does:
-                                <code>alt="Bar chart: errors rose from 51 to 56 per page"</code>.
+                                Describe what an informative image shows, and give a decorative
+                                one <code>alt=""</code>. Never leave <code>alt</code> off, or
+                                screen readers may read out the file name instead. The regions
+                                diagram names each region in its alt text.
                             </li>
                             <li>
-                                If it is decoration, leave the attribute empty
-                                so screen readers skip it:
-                                <code>alt=""</code>.
+                                Write link text that makes sense alone: “Read the WebAIM
+                                report,” not “click here.”
                             </li>
                             <li>
-                                Never leave <code>alt</code> off. A screen
-                                reader will read out the file name instead.
+                                Set <code>&lt;html lang="en"&gt;</code> so screen readers use
+                                the right voice.
                             </li>
                         </ul>
-                        <h3>Write link text that makes sense alone</h3>
-                        <p>
-                            Screen reader users also pull up a list of links.
-                            A list of ten links that all say "click here" is
-                            useless. Write
-                            <code>&lt;a href="..."&gt;Read the WebAIM report&lt;/a&gt;</code>,
-                            not "To read the report, click
-                            <code>&lt;a href="..."&gt;here&lt;/a&gt;</code>".
-                        </p>
-                        <h3>Set the page language</h3>
-                        <p>
-                            <code>&lt;html lang="en"&gt;</code> tells a screen
-                            reader which voice and pronunciation to use. It is
-                            one attribute, and 13.5% of the top million home
-                            pages leave it out.
-                        </p>
                     </section>
-
                     <section id="aria">
                         <h2>ARIA, only when needed</h2>
                         <p>
                             <abbr title="Accessible Rich Internet Applications">ARIA</abbr>
-                            is a set of attributes that tell assistive
-                            technology about things HTML can't describe, like
-                            a custom tab panel. It is powerful and easy to
-                            get wrong. The W3C's own guide puts it bluntly:
-                            <q>No ARIA is better than bad ARIA.</q>
+                            attributes tell assistive technology about things HTML can’t
+                            describe, like a custom tab panel. They are powerful and easy to
+                            get wrong. The World Wide Web Consortium’s
+                            (<abbr title="World Wide Web Consortium">W3C’s</abbr>) own guide
+                            puts it bluntly:
                         </p>
-                        <p>The W3C's rules for using ARIA boil down to this:</p>
+                        <figure class="pullquote">
+                            <blockquote>
+                                <p>No ARIA is better than bad ARIA.</p>
+                            </blockquote>
+                            <figcaption>
+                                W3C, <cite>ARIA Authoring Practices Guide</cite>
+                            </figcaption>
+                        </figure>
+                        <p>
+                            The W3C’s five rules of ARIA, from its <cite>Using ARIA</cite>
+                            guide:
+                        </p>
                         <ol>
                             <li>
-                                If a native HTML element already does the job,
-                                use it. Write <code>&lt;button&gt;</code>, not
-                                <code>&lt;div role="button"&gt;</code>.
+                                If a native element already does the job, use it:
+                                <code>&lt;button&gt;</code>, not <code>&lt;div
+                                role="button"&gt;</code>.
+                            </li>
+                            <li>Don’t change what an element means unless it is truly necessary.</li>
+                            <li>Every interactive ARIA control must work from the keyboard.</li>
+                            <li>
+                                Never put <code>role="presentation"</code> or
+                                <code>aria-hidden="true"</code> on something that can take
+                                focus.
                             </li>
                             <li>
-                                Don't change what an element means. Don't put
-                                <code>role="button"</code> on a heading; put a
-                                button inside the heading.
-                            </li>
-                            <li>
-                                Anything interactive must work from the
-                                keyboard.
-                            </li>
-                            <li>
-                                Don't hide something that can take focus. No
-                                <code>aria-hidden="true"</code> on a link or
-                                button.
-                            </li>
-                            <li>
-                                Every interactive element needs a name a
-                                screen reader can announce.
+                                Every interactive element needs an accessible name: a
+                                <code>&lt;label&gt;</code>, its own text, or
+                                <code>aria-label</code> or <code>aria-labelledby</code>.
+                                Text that only sits next to a field doesn’t count.
                             </li>
                         </ol>
-                        <h3>ARIA that earns its place</h3>
-                        <p>This site uses a small amount of ARIA, each for a reason:</p>
+                        <p>This site uses only a little ARIA, and each use has a reason. Four examples:</p>
 <pre><code>&lt;!-- Names the navigation using its own heading --&gt;
 &lt;nav aria-labelledby="site-nav-heading"&gt;
 
-&lt;!-- Tells a screen reader which page you are on --&gt;
+&lt;!-- Tells a screen reader which page is the current one --&gt;
 &lt;a href="how.html" aria-current="page"&gt;How&lt;/a&gt;
 
 &lt;!-- Hides a decorative icon from screen readers --&gt;
 &lt;span aria-hidden="true"&gt;✓&lt;/span&gt;
 
-&lt;!-- Announces a message when it appears --&gt;
-&lt;p role="status"&gt;Thanks. Your answers were saved.&lt;/p&gt;</code></pre>
-                    </section>
+&lt;!-- Starts empty. Screen readers announce text added to it later. --&gt;
+&lt;p role="status" id="demo-status"&gt;&lt;/p&gt;
 
+&lt;script&gt;
+  // After a successful send:
+  document.querySelector("#demo-status").textContent =
+    "Thanks, Sam. This is a demo, so nothing was sent.";
+&lt;/script&gt;</code></pre>
+                    </section>
                     <section id="forms">
                         <h2>Accessible forms</h2>
                         <p>
-                            Forms are where people sign up, check out and get
-                            help, so a broken form shuts people out of the
-                            thing they came for. Half of the top million home
-                            pages have at least one form field with no label.
+                            Forms are how people sign up, buy and ask for help, yet half of
+                            the top million home pages have a field with no label. Try this
+                            one with only the keyboard or a screen reader, and send it empty
+                            to see the error messages. Nothing typed here is sent anywhere.
                         </p>
-                        <h3>Try it</h3>
-                        <p>
-                            This form is a working example. Try it with only
-                            the keyboard, or turn on a screen reader and
-                            listen to how each field is announced. It is a
-                            demo, so nothing you type is sent anywhere.
-                        </p>
-                        <form class="zine-form" id="demo-form" action="#demo-form" method="get">
+                        <form class="ink-form" id="demo-form" action="#demo-form">
                             <div class="field">
                                 <label for="demo-name">Name (required)</label>
-                                <input type="text" id="demo-name" name="name" autocomplete="name" required>
+                                <input type="text" id="demo-name" name="name" autocomplete="name" aria-describedby="demo-name-error" required>
+                                <p class="field-error" id="demo-name-error"></p>
                             </div>
                             <div class="field">
                                 <label for="demo-email">Email (required)</label>
                                 <p class="hint" id="demo-email-hint">For example, sam@example.com</p>
-                                <input type="email" id="demo-email" name="email" autocomplete="email" aria-describedby="demo-email-hint" required>
+                                <input type="email" id="demo-email" name="email" autocomplete="email" aria-describedby="demo-email-hint demo-email-error" required>
+                                <p class="field-error" id="demo-email-error"></p>
                             </div>
                             <fieldset>
                                 <legend>What do you mostly do?</legend>
@@ -340,57 +305,43 @@
                                 <label for="demo-barrier">A barrier you have run into online (optional)</label>
                                 <textarea id="demo-barrier" name="barrier" rows="3"></textarea>
                             </div>
-                            <label class="choice"><input type="checkbox" name="pledge" value="yes"> I'll test my next project with a keyboard</label>
+                            <label class="choice"><input type="checkbox" name="pledge" value="yes"> I’ll test my next project with a keyboard</label>
                             <div>
-                                <button type="submit" class="btn btn-neutral btn-lg rounded-none">Send (demo)</button>
+                                <button type="submit" class="btn btn-neutral btn-lg">Send (demo)</button>
                             </div>
                             <p class="form-status" id="demo-status" role="status"></p>
                         </form>
                         <h3>What makes it work</h3>
                         <ul>
                             <li>
-                                <strong>Every field has a real
-                                <code>&lt;label&gt;</code></strong> tied to it
-                                with <code>for</code> and <code>id</code>.
-                                Clicking the label focuses the field, and a
-                                screen reader reads the label aloud.
-                                Placeholder text is not a label: it vanishes
-                                when you type and is usually too faint.
+                                Every field has a real <code>&lt;label&gt;</code> tied to it
+                                with <code>for</code> and <code>id</code>. Placeholder text is
+                                not a label.
                             </li>
                             <li>
-                                <strong>Radio buttons sit in a
-                                <code>&lt;fieldset&gt;</code> with a
-                                <code>&lt;legend&gt;</code></strong>, so the
-                                question is read out along with each answer.
+                                The radio buttons sit in a <code>&lt;fieldset&gt;</code> with a
+                                <code>&lt;legend&gt;</code>, so the question is read with each
+                                answer.
                             </li>
                             <li>
-                                <strong>"Required" is written in words.</strong>
-                                A red asterisk alone means nothing to someone
-                                who can't see it.
+                                “Required” is spelled out in the label, and each error appears
+                                under its field, linked with <code>aria-describedby</code>.
                             </li>
                             <li>
-                                <strong>The hint is linked with
-                                <code>aria-describedby</code></strong>, so it
-                                is read after the label.
+                                <code>type="email"</code> and <code>autocomplete</code> bring up
+                                the right phone keyboard and fill in saved details.
                             </li>
                             <li>
-                                <strong><code>type="email"</code> and
-                                <code>autocomplete</code></strong> bring up
-                                the right phone keyboard and let the browser
-                                fill in details people have typed before.
-                            </li>
-                            <li>
-                                <strong>The result appears in a
-                                <code>role="status"</code> message</strong>,
-                                so screen readers announce it without moving
-                                focus.
+                                The confirmation appears in a <code>role="status"</code>
+                                message, so screen readers announce it.
                             </li>
                         </ul>
 <pre><code>&lt;label for="email"&gt;Email (required)&lt;/label&gt;
 &lt;p id="email-hint"&gt;For example, sam@example.com&lt;/p&gt;
 &lt;input type="email" id="email" name="email"
        autocomplete="email"
-       aria-describedby="email-hint" required&gt;
+       aria-describedby="email-hint email-error" required&gt;
+&lt;p id="email-error"&gt;Error: enter your email address.&lt;/p&gt;
 
 &lt;fieldset&gt;
   &lt;legend&gt;What do you mostly do?&lt;/legend&gt;
@@ -398,38 +349,19 @@
   &lt;label&gt;&lt;input type="radio" name="role" value="code"&gt; Write code&lt;/label&gt;
 &lt;/fieldset&gt;</code></pre>
                     </section>
-
                     <section id="tables">
                         <h2>Data tables</h2>
                         <p>
-                            Use a table for data that has rows and columns,
-                            and never for page layout. A sighted person glances
-                            up to see which column a number is in. A screen
-                            reader user needs the markup to say it.
+                            Use a table for data with rows and columns, never for layout. A
+                            <code>&lt;caption&gt;</code> titles it. <code>&lt;th
+                            scope="col"&gt;</code> and <code>scope="row"</code> mark the
+                            headers, so each cell is read with its column and row.
+                            <code>&lt;thead&gt;</code> and <code>&lt;tbody&gt;</code>
+                            separate the header row from the data. Here’s a real one: the
+                            contrast ratios needed for Legible CSS.
                         </p>
-                        <ul>
-                            <li>
-                                <code>&lt;caption&gt;</code> gives the table a
-                                title that is read first.
-                            </li>
-                            <li>
-                                <code>&lt;th scope="col"&gt;</code> and
-                                <code>&lt;th scope="row"&gt;</code> mark the
-                                headers, so each cell is announced with its
-                                column and row, like "Large text, AA: 3 to 1".
-                            </li>
-                            <li>
-                                <code>&lt;thead&gt;</code> and
-                                <code>&lt;tbody&gt;</code> separate the header
-                                row from the data.
-                            </li>
-                        </ul>
-                        <p>
-                            Here is a real one. These are the WCAG contrast
-                            ratios you will need in the next section.
-                        </p>
-                        <div class="table-wrap" role="region" aria-labelledby="contrast-caption" tabindex="0">
-                            <table class="zine-table">
+                        <div class="table-wrap">
+                            <table class="ink-table">
                                 <caption id="contrast-caption"><span>Minimum contrast ratios in WCAG</span></caption>
                                 <thead>
                                     <tr>
@@ -445,12 +377,12 @@
                                         <td>7 to 1</td>
                                     </tr>
                                     <tr>
-                                        <th scope="row">Large text (24px, or 18.66px bold, and up)</th>
+                                        <th scope="row">Large text (24 pixels, or 18.66 pixels bold, and up)</th>
                                         <td>3 to 1</td>
                                         <td>4.5 to 1</td>
                                     </tr>
                                     <tr>
-                                        <th scope="row">Icons, buttons and form field borders</th>
+                                        <th scope="row">Icons, and the edges of buttons and fields (button text follows the text rows)</th>
                                         <td>3 to 1</td>
                                         <td>No stricter rule</td>
                                     </tr>
@@ -474,96 +406,100 @@
     &lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;</code></pre>
-                        <p>
-                            Wide tables are hard on phones. The tables on this
-                            site sit in a wrapper that scrolls sideways, and
-                            the wrapper can take keyboard focus so it can be
-                            scrolled with the arrow keys.
-                        </p>
                     </section>
-
+                    <section id="media">
+                        <h2>Video and audio</h2>
+                        <p>
+                            Captions are the web’s most famous curb cut, so build them in.
+                            Give every video captions, give every audio clip a transcript,
+                            and never autoplay anything with sound. Add audio description
+                            when the pictures carry information the soundtrack doesn’t.
+                        </p>
+<pre><code>&lt;video controls&gt;
+  &lt;source src="talk.mp4" type="video/mp4"&gt;
+  &lt;track kind="captions" src="talk.vtt" srclang="en" label="English"&gt;
+&lt;/video&gt;
+&lt;a href="talk-transcript.html"&gt;Read the transcript&lt;/a&gt;</code></pre>
+                        <ul>
+                            <li>
+                                <strong>Edit auto-captions:</strong> automatic captions are a
+                                first draft. They get names, jargon and accents wrong.
+                            </li>
+                            <li>
+                                <strong>Captions include sounds:</strong> [laughter] or [door
+                                slams] tells a deaf viewer what a hearing viewer gets.
+                            </li>
+                            <li>
+                                <strong>Transcripts help most:</strong> people can search them,
+                                skim them and read them on a braille display.
+                            </li>
+                        </ul>
+                    </section>
                     <section id="legible">
                         <h2>Legible CSS</h2>
                         <p>
-                            Low contrast text is the most common accessibility
-                            failure on the web, found on 83.9% of the top
-                            million home pages. Legibility is a few CSS
-                            decisions.
+                            Low-contrast text is the most common failure on the web, found
+                            on 83.9% of the top million home pages. Legibility comes down to
+                            a few CSS decisions:
                         </p>
                         <ul>
                             <li>
-                                <strong>Contrast.</strong> Check every text and
-                                background pair against the table above. Light
-                                gray on white looks elegant in a mockup and
-                                disappears on a phone outdoors.
+                                <strong>Contrast:</strong> check every text and background pair
+                                against the contrast table in Data tables.
                             </li>
                             <li>
-                                <strong>Size in <code>rem</code>, not
-                                <code>px</code>.</strong> A
-                                <code>rem</code> follows the font size the
-                                user picked in their browser. Start body text
-                                at 1rem (usually 16px) or larger.
+                                <strong>Size:</strong> use <code>rem</code>, starting at 1rem,
+                                so text follows the size the reader picked in their browser.
                             </li>
                             <li>
-                                <strong>Line height of at least 1.5</strong>
-                                for body text, with space between paragraphs.
+                                <strong>Line height:</strong> at least 1.5, with lines of 65 to
+                                70 characters. This site uses <code>max-width: 52ch</code>.
                             </li>
                             <li>
-                                <strong>Short lines.</strong> Past about 80
-                                characters, people lose their place when they
-                                jump to the next line. Cap the width with
-                                <code>max-width: 68ch</code>.
+                                <strong>Never rely on color alone:</strong> underline links, and
+                                write the word “Error.”
                             </li>
-                            <li>
-                                <strong>Never color alone.</strong> A link
-                                that is only a different color is invisible
-                                to a color blind reader. Underline it. An
-                                error that is only red needs an icon or the
-                                word "Error".
-                            </li>
-                            <li>
-                                <strong>Real text, not pictures of text.</strong>
-                                Text in an image can't be resized, restyled or
-                                read aloud.
-                            </li>
+                            <li><strong>Real text:</strong> never pictures of text.</li>
                         </ul>
 <pre><code>body {
-  font-size: 1.125rem;   /* 18px if the user hasn't changed it */
+  /* 18px, unless the reader has changed their browser's font size */
+  font-size: 1.125rem;
   line-height: 1.6;
-  color: #14110f;        /* 17.4 to 1 on the background below */
+  /* 17.4 to 1 against the background */
+  color: #14110f;
   background: #fdf6e3;
 }
 
 p {
-  max-width: 68ch;       /* about 68 characters per line */
+  /* 65 to 70 characters a line in this font */
+  max-width: 52ch;
 }
 
 a {
-  text-decoration: underline;   /* not color alone */
+  /* never rely on color alone */
+  text-decoration: underline;
 }</code></pre>
                     </section>
-
                     <section id="responsive">
-                        <h2>Mobile-first layout</h2>
+                        <h2>Mobile first</h2>
                         <p>
-                            Mobile first means the plain, one-column layout is
-                            the default, and bigger screens add to it. The
-                            page then works on any device, at any zoom level,
-                            even if a media query never fires.
+                            Mobile first means the one-column layout is the default and
+                            bigger screens add to it, so the page works on any device and at
+                            any zoom level.
                         </p>
-                        <h3>Start with the viewport tag</h3>
+                        <figure class="figure">
+                            <img src="img/mobile-first.svg" width="640" height="300" alt="The same three blocks of content on three devices: stacked in one column on a phone, in two columns on a tablet and in three columns on a laptop.">
+                            <figcaption>Mobile first: start with one column, then add columns as the screen gets wider.</figcaption>
+                        </figure>
+                        <p>
+                            Start with the viewport tag, and never add
+                            <code>user-scalable=no</code> or <code>maximum-scale=1</code>,
+                            which stop zooming in many mobile browsers:
+                        </p>
 <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
                         <p>
-                            Don't add <code>user-scalable=no</code> or
-                            <code>maximum-scale=1</code>. They stop people from
-                            pinching to zoom, and people with low vision rely
-                            on zoom.
-                        </p>
-                        <h3>Add columns with <code>min-width</code></h3>
-                        <p>
-                            This is the actual CSS that lays out this page.
-                            The "On this page" list sits above the content on a
-                            phone and moves to a side column on a wide screen.
+                            Then add columns with <code>min-width</code>. This is the CSS
+                            that lays out this page:
                         </p>
 <pre><code>/* Default: one column, for phones */
 .page-grid {
@@ -578,68 +514,59 @@ a {
     grid-template-columns: 16rem minmax(0, 1fr);
   }
 }</code></pre>
-                        <h3>Grid for the page, Flexbox for the parts</h3>
                         <p>
-                            CSS Grid handles two-dimensional layout: rows and
-                            columns at the same time. Flexbox handles a single
-                            row or column, like a navigation bar or a row of
-                            buttons that should wrap. Both let the visual
-                            layout change while the HTML order stays logical,
-                            so keep the HTML in reading order and don't use
-                            <code>order</code> to shuffle it.
+                            CSS Grid handles rows and columns together. Flexbox handles a
+                            single row, like a nav bar. Either way, keep the HTML in reading
+                            order. Text size can scale with the screen using
+                            <code>clamp()</code>:
                         </p>
-                        <h3>Let type scale by itself</h3>
 <pre><code>h1 {
   /* Never smaller than 2.25rem, never larger than 6rem */
   font-size: clamp(2.25rem, 9vw + 0.5rem, 6rem);
 }</code></pre>
-                        <h3>The 320 pixel test</h3>
-                        <p>
-                            WCAG asks that a page works at a width of 320 CSS
-                            pixels with no sideways scrolling. That is a small
-                            phone, and it is also a desktop browser zoomed to
-                            400%. If your layout passes on one, it passes on
-                            the other.
-                        </p>
+                        <h3>On a phone</h3>
+                        <ul>
+                            <li>
+                                <strong>Big targets:</strong> WCAG 2.2 sets a minimum of 24 by
+                                24 CSS pixels for most things people tap (Level AA; links inside a
+                                sentence are an exception). Aim for 44 by 44 (Level AAA), with
+                                space between.
+                            </li>
+                            <li>
+                                <strong>No hover-only content:</strong> a touch screen has no
+                                hover.
+                            </li>
+                            <li>
+                                <strong>Both orientations:</strong> someone with a phone mounted
+                                on a wheelchair can’t rotate it.
+                            </li>
+                            <li>
+                                <strong>The right keyboard:</strong> use
+                                <code>type="email"</code>, <code>type="tel"</code> and
+                                <code>inputmode="numeric"</code>.
+                            </li>
+                            <li>
+                                <strong>The 320-pixel test:</strong> the page should work at
+                                320 pixels wide with no sideways scrolling. That’s the same as a
+                                1280-pixel-wide window zoomed to 400%.
+                            </li>
+                        </ul>
                     </section>
-
                     <section id="keyboard">
                         <h2>Keyboard and focus</h2>
                         <p>
-                            Plenty of people never touch a mouse: screen reader
-                            users, people with tremors, people using a switch
-                            or voice control. If your site works with a
-                            keyboard, it works with most assistive technology.
+                            Keyboard support is the foundation that switches, voice control
+                            and many other assistive technologies build on. It isn’t the
+                            whole job: controls also need clear names, and pages need clear
+                            language. Use native elements, keep the focus outline, never use
+                            a positive <code>tabindex</code> and let <kbd>Esc</kbd> close
+                            anything that opens.
                         </p>
-                        <ul>
-                            <li>
-                                <strong>Use native elements.</strong> Links,
-                                buttons and form fields are in the tab order
-                                for free.
-                            </li>
-                            <li>
-                                <strong>Keep the focus outline.</strong> Never
-                                write <code>outline: none</code> without a
-                                replacement. People need to see where they
-                                are.
-                            </li>
-                            <li>
-                                <strong>Don't use a positive
-                                <code>tabindex</code>.</strong> It overrides
-                                the natural order and sends focus jumping
-                                around the page.
-                            </li>
-                            <li>
-                                <strong>Never trap focus.</strong> If a menu
-                                opens, <kbd>Esc</kbd> should close it.
-                            </li>
-                        </ul>
                         <h3>Add a skip link</h3>
                         <p>
-                            A skip link is the first thing on the page. It
-                            lets keyboard users jump past the navigation
-                            straight to the content. Reload this page and
-                            press <kbd>Tab</kbd> once to see ours.
+                            The first link on the page jumps past the navigation. On a
+                            computer, reload this page and press <kbd>Tab</kbd> once to see
+                            ours.
                         </p>
 <pre><code>&lt;body&gt;
   &lt;a href="#main" class="skip-link"&gt;Skip to main content&lt;/a&gt;
@@ -647,158 +574,156 @@ a {
   &lt;main id="main" tabindex="-1"&gt;</code></pre>
 <pre><code>.skip-link {
   position: absolute;
-  transform: translateY(-120%);   /* hidden above the page */
+  top: 0.5rem;
+  /* hidden above the top of the page */
+  transform: translateY(-150%);
 }
 
 .skip-link:focus {
-  transform: translateY(0);       /* drops down when focused */
+  /* slides into view when it gets focus */
+  transform: translateY(0);
 }</code></pre>
                         <h3>Make focus obvious</h3>
+                        <p>
+                            Use two colors, so the focus ring shows up on light and dark
+                            backgrounds alike. This is the one this site uses:
+                        </p>
 <pre><code>:focus-visible {
+  /* blue outline, with a paper-colored ring inside it */
   outline: 4px solid #1e40ff;
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fdf6e3;
 }</code></pre>
                         <h3>Let people stop motion</h3>
                         <p>
-                            Anything that moves for more than five seconds
-                            needs a way to pause it. The slogan banner on our
-                            home page has a pause button, and it never starts
-                            for people who have asked their device for less
-                            motion.
+                            Motion can make people with vestibular disorders dizzy or sick,
+                            and anything that flashes more than three times a second can
+                            cause seizures. Anything that moves for more than five seconds
+                            needs a way to pause it, and nothing should move at all for
+                            people who ask their device for less motion.
                         </p>
 <pre><code>@media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }
 }</code></pre>
-                    </section>
-
-                    <section id="mobile">
-                        <h2>Mobile accessibility</h2>
-                        <p>
-                            A phone adds its own barriers: a small screen, a
-                            finger in place of a cursor, glare, and one hand
-                            busy holding the thing.
+                        <p class="takeaway">
+                            <strong>Takeaway:</strong> put the mouse away for five minutes.
+                            Anything the keyboard can’t reach is a bug.
                         </p>
-                        <ul>
-                            <li>
-                                <strong>Big targets.</strong> WCAG 2.2 sets a
-                                minimum of 24 by 24 CSS pixels for anything
-                                you tap. Aim for 44 by 44, and leave space
-                                between targets so people don't hit the wrong
-                                one.
-                            </li>
-                            <li>
-                                <strong>No hover-only content.</strong> There
-                                is no hover on a touch screen. Anything that
-                                appears on hover must also appear on tap and
-                                on keyboard focus.
-                            </li>
-                            <li>
-                                <strong>Both orientations.</strong> Don't lock
-                                the page to portrait. Someone with a phone
-                                mounted on a wheelchair can't rotate it.
-                            </li>
-                            <li>
-                                <strong>The right keyboard.</strong>
-                                <code>type="email"</code>,
-                                <code>type="tel"</code> and
-                                <code>inputmode="numeric"</code> bring up a
-                                keyboard that fits the field.
-                            </li>
-                            <li>
-                                <strong>Test with the phone's screen
-                                reader.</strong> VoiceOver on iPhone and
-                                TalkBack on Android are built in.
-                            </li>
-                        </ul>
                     </section>
-
                     <section id="test">
                         <h2>Test it</h2>
                         <p>
-                            You don't know a site is accessible until you have
-                            tested it. Automated tools are fast, but they only
-                            catch the problems a machine can detect. Do all of
-                            these, in this order.
+                            Automated tools only catch what a machine can detect. Start with
+                            them, then check by hand.
                         </p>
                         <ol>
                             <li>
-                                <strong>Validate the HTML.</strong> Paste your
-                                page into the W3C validator. Broken markup
-                                confuses assistive technology.
+                                <strong>Validate:</strong> run the HTML through the W3C
+                                validator. It catches broken markup, though valid code can
+                                still be inaccessible.
                             </li>
                             <li>
-                                <strong>Run an automated checker.</strong> WAVE
-                                and axe are browser extensions; Lighthouse is
-                                built into Chrome. They find missing alt text,
-                                low contrast, unlabeled fields and more.
+                                <strong>Run a checker:</strong> WAVE or axe as browser
+                                extensions, or Lighthouse in Chrome.
+                            </li>
+                        </ol>
+                        <p>Every tool on this page is free:</p>
+                        <ul>
+                            <li><a href="https://validator.w3.org/nu/">Nu HTML Checker</a>, the W3C validator</li>
+                            <li><a href="https://wave.webaim.org/extension/">WAVE browser extension</a> from WebAIM</li>
+                            <li><a href="https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd">axe DevTools browser extension</a> from Deque, for Chrome</li>
+                            <li><a href="https://developer.chrome.com/docs/lighthouse/overview">Lighthouse</a>, built into Chrome’s developer tools</li>
+                            <li><a href="https://support.apple.com/guide/voiceover/welcome/mac">VoiceOver</a>, the screen reader built into every Mac</li>
+                            <li><a href="https://www.nvaccess.org/download/">NVDA</a>, a free screen reader for Windows</li>
+                        </ul>
+                        <p>The rest has to be done by a person:</p>
+                        <ol start="3">
+                            <li>
+                                <strong>Put the mouse away:</strong> go through the page with
+                                <kbd>Tab</kbd>, <kbd>Shift</kbd> + <kbd>Tab</kbd>,
+                                <kbd>Enter</kbd>, <kbd>Space</kbd> and <kbd>Esc</kbd>.
                             </li>
                             <li>
-                                <strong>Put the mouse away.</strong> Go through
-                                the whole page with <kbd>Tab</kbd>,
-                                <kbd>Shift</kbd> + <kbd>Tab</kbd>,
-                                <kbd>Enter</kbd>, <kbd>Space</kbd> and
-                                <kbd>Esc</kbd>. Can you reach everything? Can
-                                you always see where you are?
+                                <strong>Zoom and shrink:</strong> zoom to 200%, then make the
+                                window 320 pixels wide.
                             </li>
                             <li>
-                                <strong>Zoom and shrink.</strong> Zoom the
-                                browser to 200%, then make the window 320
-                                pixels wide. Nothing should be cut off or
-                                scroll sideways.
+                                <strong>Listen:</strong> turn on VoiceOver (<kbd>Command</kbd>
+                                + <kbd>F5</kbd> on a Mac) or use the free NVDA on Windows, and
+                                do the page’s main task by ear.
                             </li>
                             <li>
-                                <strong>Listen to it.</strong> Turn on a screen
-                                reader. On a Mac, press <kbd>Command</kbd> +
-                                <kbd>F5</kbd> for VoiceOver. On Windows, NVDA
-                                is free. Close your eyes and try to do the
-                                main task on the page.
-                            </li>
-                            <li>
-                                <strong>Ask real people.</strong> Nothing
-                                replaces watching disabled users try your
-                                site.
+                                <strong>Ask:</strong> get disabled people who use assistive
+                                technology every day to try it, and pay them. Nothing replaces
+                                that.
                             </li>
                         </ol>
                         <p>
-                            The W3C's Easy Checks guide walks through a first
-                            review step by step. The results for this site are
-                            on the <a href="meta.html">Behind this site</a>
-                            page.
+                            The W3C’s Easy Checks guide walks through a first review. This
+                            site’s results are on the <a href="meta.html">Behind this
+                            site</a> page.
+                        </p>
+                        <p class="takeaway">
+                            <strong>Takeaway:</strong> a clean automated report is where
+                            testing starts, not where it ends.
                         </p>
                     </section>
-
+                    <section id="checklist">
+                        <h2>Before shipping</h2>
+                        <p>Everything on this page, as ten checks:</p>
+                        <ol>
+                            <li>One <code>h1</code>, and no skipped heading levels.</li>
+                            <li><code>header</code>, <code>nav</code>, <code>main</code> and <code>footer</code> on every page.</li>
+                            <li>Alt text on every image, or <code>alt=""</code> if it’s decorative.</li>
+                            <li>A visible label on every field, and errors written in words.</li>
+                            <li>Text at 4.5 to 1 contrast; large text, icons and field edges at 3 to 1.</li>
+                            <li>Links underlined, and color never the only signal.</li>
+                            <li>Everything works with <kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd> and <kbd>Esc</kbd>, with a visible focus ring.</li>
+                            <li>Works at 320 pixels wide and 200% zoom, with zoom left on.</li>
+                            <li>Captions on video, and anything that moves can be paused.</li>
+                            <li>Validator and checker pass, then a screen reader run, then disabled testers.</li>
+                        </ol>
+                    </section>
                     <section id="sources">
                         <h2>Sources</h2>
-                        <ol class="sources">
+                        <ol>
                             <li>WebAIM. <a href="https://webaim.org/techniques/semanticstructure/">Semantic Structure: Regions, Headings, and Lists</a>.</li>
                             <li>WebAIM. <a href="https://webaim.org/techniques/alttext/">Alternative Text</a>.</li>
-                            <li>W3C. <a href="https://www.w3.org/TR/using-aria/">Using ARIA</a>.</li>
-                            <li>W3C. <a href="https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/">ARIA Authoring Practices Guide: Read Me First</a>.</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/planning/involving-users/">Involving Users in Web Projects for Accessibility</a>.</li>
+                            <li>W3C. <a href="https://www.w3.org/TR/using-aria/">Using ARIA</a> (Discontinued Draft, 2026; the 2018 working draft taught in this course lists all five rules).</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/">ARIA Authoring Practices Guide: Read Me First</a>.</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">Understanding Success Criterion 4.1.2: Name, Role, Value</a>.</li>
                             <li>WebAIM. <a href="https://webaim.org/techniques/forms/">Creating Accessible Forms</a>.</li>
                             <li>WebAIM. <a href="https://webaim.org/techniques/tables/data">Creating Accessible Tables: Data Tables</a>.</li>
                             <li>WebAIM. <a href="https://webaim.org/articles/contrast/">Contrast and Color Accessibility</a>.</li>
-                            <li>W3C. <a href="https://www.w3.org/WAI/WCAG22/quickref/">How to Meet WCAG (Quick Reference)</a>.</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/media/av/">Making Audio and Video Media Accessible</a>.</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/WCAG22/quickref/">How to Meet WCAG (Quick Reference)</a>.</li>
+                            <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold">Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold</a>.</li>
                             <li>WebAIM. <a href="https://webaim.org/projects/million/">The WebAIM Million</a> (2026).</li>
                             <li>Ethan Marcotte. <a href="https://alistapart.com/article/responsive-web-design/">Responsive Web Design</a>. <cite>A List Apart</cite> (2010).</li>
-                            <li>CSS-Tricks. <a href="https://css-tricks.com/snippets/css/complete-guide-grid/">A Complete Guide to CSS Grid</a> and <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/">A Complete Guide to Flexbox</a>.</li>
-                            <li>WebAIM. <a href="https://webaim.org/techniques/skipnav/">"Skip Navigation" Links</a>.</li>
+                            <li>CSS-Tricks. <a href="https://css-tricks.com/complete-guide-css-grid-layout/">A Complete Guide to CSS Grid</a> and <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/">A Complete Guide to Flexbox</a>.</li>
+                            <li>WebAIM. <a href="https://webaim.org/techniques/skipnav/">“Skip Navigation” Links</a>.</li>
                             <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/standards-guidelines/mobile/">Mobile Accessibility at W3C</a>.</li>
                             <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/test-evaluate/preliminary/">Easy Checks: A First Review of Web Accessibility</a>.</li>
                             <li>WebAIM. <a href="https://wave.webaim.org/">WAVE Web Accessibility Evaluation Tools</a>.</li>
                             <li>W3C. <a href="https://validator.w3.org/nu/">Nu HTML Checker</a>.</li>
                         </ol>
                         <p class="next-page">
-                            <a href="meta.html" class="btn btn-neutral btn-lg rounded-none">Next: behind this site</a>
+                            <a href="meta.html" class="ink-card bg-neutral text-neutral-content">
+                                <span class="font-display text-2xl uppercase">Next: Behind this site</span>
+                                <span>How this site was built and tested, and the results.</span>
+                            </a>
                         </p>
                     </section>
                 </div>
             </div>
         </main>
 
-        <!-- FOOTER START -->
         <footer class="bg-neutral text-neutral-content">
             <div
                 class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 sm:flex-row sm:items-center sm:justify-between"
@@ -811,7 +736,6 @@ a {
                 </p>
             </div>
         </footer>
-        <!-- FOOTER END -->
-        <script src="final.js" defer></script>
+        <script src="final.js"></script>
     </body>
 </html>

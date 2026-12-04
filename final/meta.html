@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="zine">
+<html lang="en" data-theme="everybody">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta
             name="description"
-            content="Behind this site: part of Design for Everybody, a zine-style guide to universal design.">
+            content="How this site was built and tested, its colors and contrast ratios, and the test results.">
         <title>Behind this site - Design for Everybody</title>
         <link rel="icon" href="data:,">
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,39 +14,34 @@
             href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400..700&display=swap"
             rel="stylesheet">
         <link
-            href="https://cdn.jsdelivr.net/npm/daisyui@5"
-            rel="stylesheet"
-            type="text/css">
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+            href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3"
+            rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
         <link href="final.css" rel="stylesheet">
     </head>
     <body>
-        <!-- HEADER START -->
-        <a href="#main" class="skip-link btn btn-neutral rounded-none"
+        <a href="#main" class="skip-link btn btn-neutral"
             >Skip to main content</a
         >
 
         <header class="border-b-[3px] border-base-content bg-base-100">
-            <nav
-                class="navbar mx-auto max-w-6xl px-4"
-                aria-labelledby="site-nav-heading"
-            >
-                <h2 id="site-nav-heading" class="sr-only">Site navigation</h2>
-                <div class="navbar-start w-auto grow">
+            <div class="navbar mx-auto max-w-6xl px-4">
+                <h2 class="navbar-start w-auto grow">
                     <a
                         href="index.html"
-                        class="font-display text-xl uppercase leading-none no-underline sm:text-2xl"
+                        class="font-display text-xl uppercase leading-none sm:text-2xl"
                         ><span class="bg-primary px-1">Design</span> for
                         Everybody</a
                     >
-                </div>
-                <div class="navbar-end w-auto">
+                </h2>
+                <nav class="navbar-end w-auto" aria-labelledby="site-nav-heading">
+                    <h2 id="site-nav-heading" class="sr-only">Main menu</h2>
                     <details class="dropdown dropdown-end lg:hidden">
-                        <summary class="btn btn-neutral" aria-label="Menu">
+                        <summary class="btn btn-neutral">
                             <svg
                                 aria-hidden="true"
-                                xmlns="http://www.w3.org/2000/svg"
-                                class="h-5 w-5"
+                                width="20"
+                                height="20"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
@@ -59,44 +54,39 @@
                             Menu
                         </summary>
                         <ul
-                            class="menu dropdown-content zine-box z-10 mt-3 w-60 bg-base-100 p-2 text-base"
+                            class="menu dropdown-content ink-box z-10 mt-3 w-60 bg-base-100 text-base"
                         >
-                            <!-- NAV ITEMS -->
                             <li><a href="index.html">Home</a></li>
                             <li><a href="why.html">Why</a></li>
                             <li><a href="what.html">What</a></li>
                             <li><a href="how.html">How</a></li>
                             <li><a href="meta.html" aria-current="page">Behind this site</a></li>
                             <li><a href="../index.html">&larr; Class portal</a></li>
-                            <!-- /NAV ITEMS -->
                         </ul>
                     </details>
                     <ul
                         class="menu menu-horizontal hidden gap-1 px-1 text-base font-bold lg:flex"
                     >
-                        <!-- NAV ITEMS -->
                         <li><a href="index.html">Home</a></li>
                         <li><a href="why.html">Why</a></li>
                         <li><a href="what.html">What</a></li>
                         <li><a href="how.html">How</a></li>
                         <li><a href="meta.html" aria-current="page">Behind this site</a></li>
                         <li><a href="../index.html">&larr; Class portal</a></li>
-                        <!-- /NAV ITEMS -->
                     </ul>
-                </div>
-            </nav>
+                </nav>
+            </div>
         </header>
-        <!-- HEADER END -->
 
         <main id="main" tabindex="-1">
-            <div class="border-b-[3px] border-base-content bg-base-200">
+            <div class="border-b-[3px] border-base-content bg-neutral text-neutral-content">
                 <div class="mx-auto max-w-6xl px-4 py-12 md:py-16">
-                    <p class="sticker sticker--pink mb-6">Practice what you preach</p>
-                    <h1 class="poster-title">Behind this site</h1>
+                    <p class="sticker sticker--pink mb-6">Showing the work</p>
+                    <h1 class="poster-title text-primary">Behind this site</h1>
                     <p class="mt-6 max-w-2xl text-lg md:text-xl">
-                        A site that tells you to design for everybody should
-                        have to prove it does. This page shows how the site was
-                        built, how it was tested and what is still not done.
+                    A site that argues for designing for everybody
+                    should prove that it does. Here is how this one was built
+                    and tested, and what is still not done.
                     </p>
                 </div>
             </div>
@@ -107,10 +97,8 @@
                     <ol>
                         <li><a href="#built">How it was built</a></li>
                         <li><a href="#practices">Class practices used</a></li>
-                        <li><a href="#color">Color and contrast</a></li>
-                        <li><a href="#type">Type and legibility</a></li>
+                        <li><a href="#color">Color, contrast and type</a></li>
                         <li><a href="#testing">Testing log</a></li>
-                        <li><a href="#issues">Problems found and fixed</a></li>
                         <li><a href="#tools">Tools</a></li>
                     </ol>
                 </nav>
@@ -119,56 +107,42 @@
                     <section id="built">
                         <h2>How it was built</h2>
                         <p class="lead">
-                            Five hand-written HTML pages, one stylesheet and a
-                            few lines of JavaScript.
+                            Five HTML pages, one stylesheet, three small images
+                            and a short script.
                         </p>
                         <ul>
                             <li>
-                                <strong>Mobile first.</strong> Every page is a
-                                single column by default. Wider screens add
-                                columns with <code>min-width</code> media
-                                queries. Nothing is hidden from phone users.
+                                <strong>Mobile first.</strong> Every page is one column by
+                                default, and wider screens add columns with
+                                <code>min-width</code> media queries.
                             </li>
                             <li>
-                                <strong>HTML before style.</strong> Each page
-                                was written as plain semantic HTML first, so
-                                it still reads in a sensible order with the
-                                styles turned off.
+                                <strong>HTML before style.</strong> Each page was written as
+                                plain semantic HTML first, so it reads in a sensible order with
+                                the styles off.
                             </li>
                             <li>
-                                <strong>Tailwind CSS and DaisyUI</strong>
-                                supply the spacing, grid and button classes.
-                                The look comes from a custom theme in
-                                <code>final.css</code>: the colors, the thick
-                                borders, the hard shadows and all of the
-                                styles for long text, tables, code and the
-                                form.
+                                <strong>Tailwind CSS and daisyUI</strong> lay out the header,
+                                footer, colored page bands and home page cards. The theme
+                                and the content pages’ styles come from
+                                <code>final.css</code>.
                             </li>
                             <li>
-                                <strong>Very little JavaScript.</strong>
-                                <code>final.js</code> does three small jobs:
-                                it runs the pause button on the home page
-                                banner, closes the phone menu when you press
-                                <kbd>Esc</kbd>, and shows the confirmation
-                                message on the demo form.
+                                <strong>A short script</strong> closes the phone menu, lets a
+                                too-wide table be scrolled from the keyboard and writes the
+                                demo form’s messages.
                             </li>
                             <li>
-                                <strong>Motion is optional.</strong> The banner
-                                has a pause button, and all animation is
-                                switched off for people whose device asks for
-                                reduced motion.
+                                <strong>Drawings, not photos.</strong> The three images are SVG
+                                drawings in the site’s colors, each with alt text and a
+                                caption.
                             </li>
                         </ul>
                     </section>
-
                     <section id="practices">
                         <h2>Class practices used</h2>
-                        <p>
-                            These are the six accessibility practices from
-                            class and where each one shows up on this site.
-                        </p>
-                        <div class="table-wrap" role="region" aria-labelledby="practices-caption" tabindex="0">
-                            <table class="zine-table">
+                        <div class="table-wrap">
+                            <table class="ink-table">
                                 <caption id="practices-caption"><span>Accessibility practices from class and where this site uses them</span></caption>
                                 <thead>
                                     <tr>
@@ -179,85 +153,43 @@
                                 <tbody>
                                     <tr>
                                         <th scope="row">Semantic HTML</th>
-                                        <td>
-                                            Every page has <code>header</code>,
-                                            <code>nav</code>, <code>main</code>
-                                            and <code>footer</code> landmarks,
-                                            one <code>h1</code>, and headings
-                                            in order with no skipped levels.
-                                        </td>
+                                        <td><code>header</code>, <code>nav</code>, <code>main</code> and <code>footer</code> on every page, one <code>h1</code>, no skipped heading levels.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Super specific semantic markup</th>
-                                        <td>
-                                            <code>abbr</code> for
-                                            abbreviations, <code>cite</code>
-                                            for titles, <code>blockquote</code>
-                                            and <code>q</code> for quotes,
-                                            <code>time</code> for dates,
-                                            <code>kbd</code> for keys,
-                                            <code>code</code> and
-                                            <code>pre</code> for code,
-                                            <code>dl</code> for definitions and
-                                            <code>figure</code> with
-                                            <code>figcaption</code> for
-                                            examples.
-                                        </td>
+                                        <td><code>abbr</code>, <code>cite</code>, <code>blockquote</code>, <code>time</code>, <code>kbd</code>, <code>code</code>, <code>dl</code> and <code>figure</code> with <code>figcaption</code>.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Skip navigation</th>
-                                        <td>
-                                            "Skip to main content" is the first
-                                            link on every page. Press
-                                            <kbd>Tab</kbd> once to see it.
-                                        </td>
+                                        <td>The first link on every page. Press <kbd>Tab</kbd> once to see it.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">HTML tables</th>
-                                        <td>
-                                            Data tables on the
-                                            <a href="why.html#everyone">Why</a>,
-                                            <a href="what.html#wcag">What</a>
-                                            and <a href="how.html#tables">How</a>
-                                            pages and on this one. Each has a
-                                            caption and <code>scope</code> on
-                                            its headers.
-                                        </td>
+                                        <td>The <a href="why.html#everyone">persona table on the Why page</a>, the <a href="what.html#wcag">POUR table on the What page</a>, the <a href="how.html#tables">contrast table on the How page</a> and three on this page, each with a caption and <code>scope</code>.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">HTML forms</th>
-                                        <td>
-                                            The <a href="how.html#forms">demo form</a>
-                                            on the How page, with labels, a
-                                            fieldset and legend, a linked hint
-                                            and a status message.
-                                        </td>
+                                        <td>The <a href="how.html#forms">demo form</a>: labels, fieldset and legend, a linked hint and written errors.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">CSS Grid and Flexbox</th>
-                                        <td>
-                                            Grid lays out each content page,
-                                            the cards and the stat boxes.
-                                            Flexbox lays out the navigation
-                                            bar, the button rows and the inside
-                                            of each card.
-                                        </td>
+                                        <td>Grid for the page layout, cards and stat boxes. Flexbox for the nav bar, buttons and card insides.</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                     </section>
-
                     <section id="color">
-                        <h2>Color and contrast</h2>
+                        <h2>Color, contrast and type</h2>
                         <p>
-                            The palette has six colors. Every text and
-                            background pair on the site was checked against
-                            the WCAG AA minimum of 4.5 to 1, and every pair
-                            clears it with room to spare.
+                            Six colors, plus plain white inside form fields. Every text and
+                            background pair clears the WCAG AA minimum of 4.5 to 1, and
+                            color is never the only signal: links are underlined, and the
+                            “Do” and “Don’t” examples are labeled in words.
                         </p>
-                        <div class="table-wrap" role="region" aria-labelledby="palette-caption" tabindex="0">
-                            <table class="zine-table">
+                        <p class="table-hint">Scroll the table sideways to see all four columns.</p>
+                        <div class="table-wrap">
+                            <table class="ink-table ink-table--wide">
                                 <caption id="palette-caption"><span>The site palette and its contrast ratios</span></caption>
                                 <thead>
                                     <tr>
@@ -272,95 +204,66 @@
                                         <th scope="row"><span class="swatch" style="background: #14110f"></span>Ink</th>
                                         <td><code>#14110f</code></td>
                                         <td>Text and borders</td>
-                                        <td>17.4 to 1 on Paper</td>
+                                        <td>17.4 to 1 with Paper</td>
                                     </tr>
                                     <tr>
                                         <th scope="row"><span class="swatch" style="background: #fdf6e3"></span>Paper</th>
                                         <td><code>#fdf6e3</code></td>
                                         <td>Page background, text on dark areas</td>
-                                        <td>17.4 to 1 on Ink</td>
+                                        <td>17.4 to 1 with Ink</td>
                                     </tr>
                                     <tr>
                                         <th scope="row"><span class="swatch" style="background: #f3e9cf"></span>Dark paper</th>
                                         <td><code>#f3e9cf</code></td>
                                         <td>Bands, table row headers, inline code</td>
-                                        <td>Ink on it: 15.6 to 1</td>
+                                        <td>15.6 to 1 with Ink text</td>
                                     </tr>
                                     <tr>
                                         <th scope="row"><span class="swatch" style="background: #ffd400"></span>Yellow</th>
                                         <td><code>#ffd400</code></td>
                                         <td>Highlights, stat boxes, the Why page</td>
-                                        <td>Ink on it: 13.1 to 1</td>
+                                        <td>13.1 to 1 with Ink text</td>
                                     </tr>
                                     <tr>
                                         <th scope="row"><span class="swatch" style="background: #c4005a"></span>Pink</th>
                                         <td><code>#c4005a</code></td>
-                                        <td>Stickers, "Don't" labels, the What page</td>
-                                        <td>Paper on it: 5.6 to 1</td>
+                                        <td>Stickers, “Don’t” labels, the What page</td>
+                                        <td>5.6 to 1 with Paper text</td>
                                     </tr>
                                     <tr>
                                         <th scope="row"><span class="swatch" style="background: #1e40ff"></span>Blue</th>
                                         <td><code>#1e40ff</code></td>
                                         <td>Links, focus outline, the How page</td>
-                                        <td>6.0 to 1 with Paper, either way round</td>
+                                        <td>6.0 to 1 with Paper, either way around</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-                        <p>
-                            Color is never the only signal. Links are
-                            underlined, the current page in the menu has a
-                            filled background, and the "Do" and "Don't"
-                            examples say so in words and use different
-                            border styles.
-                        </p>
-                    </section>
-
-                    <section id="type">
-                        <h2>Type and legibility</h2>
                         <ul>
                             <li>
-                                <strong>Two typefaces.</strong> Archivo Black
-                                for headings, because it is heavy and reads
-                                well at large sizes, and Space Grotesk for
-                                body text. Code uses the device's own
-                                monospace font.
+                                <strong>Archivo Black</strong> for headings, because it is heavy
+                                and reads well at large sizes, and <strong>Space
+                                Grotesk</strong> for body text.
                             </li>
                             <li>
-                                <strong>Body text is 18 pixels</strong>
-                                (<code>1.125rem</code>, so it follows the
-                                reader's browser setting) with a line height
-                                of 1.6.
+                                <strong>Body text is 18 pixels</strong> (<code>1.125rem</code>)
+                                with a line height of 1.6, and lines are 65 to 70 characters
+                                long.
                             </li>
                             <li>
-                                <strong>Lines stop at about 68 characters</strong>
-                                so long paragraphs stay easy to follow on wide
-                                screens.
-                            </li>
-                            <li>
-                                <strong>Capitals are for short headings only.</strong>
-                                Long passages in capitals are slow to read,
-                                so paragraphs and sub-headings use normal
-                                case.
-                            </li>
-                            <li>
-                                <strong>Headlines scale with the screen</strong>
-                                using <code>clamp()</code>, so they are large
-                                on a laptop and still fit on a phone.
+                                <strong>All capitals only for short headings.</strong> Headlines
+                                scale with the screen using <code>clamp()</code>.
                             </li>
                         </ul>
                     </section>
-
                     <section id="testing">
                         <h2>Testing log</h2>
                         <p>
                             All five pages were tested on
-                            <time datetime="2026-11-28">November 28, 2026</time>.
-                            Rows marked "Not run yet" are honest: those tests
-                            still need doing by hand.
+                            <time datetime="2026-12-03">December 3, 2026</time>.
                         </p>
-                        <div class="table-wrap" role="region" aria-labelledby="testing-caption" tabindex="0">
-                            <table class="zine-table">
+                        <div class="table-wrap">
+                            <table class="ink-table">
                                 <caption id="testing-caption"><span>Tests run on this site and their results</span></caption>
                                 <thead>
                                     <tr>
@@ -377,13 +280,13 @@
                                     </tr>
                                     <tr>
                                         <th scope="row">Document outline</th>
-                                        <td>A script that checks every <code>section</code> and <code>nav</code> for a heading</td>
+                                        <td>HTML5 Outliner extension</td>
                                         <td>Pass. No untitled sections, one <code>h1</code> per page and no skipped heading levels.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Automated accessibility check</th>
-                                        <td>axe-core 4.10, WCAG 2.2 levels A and AA plus best practices</td>
-                                        <td>Pass. 0 violations on all five pages at four screen widths.</td>
+                                        <td>axe-core 4.14, WCAG 2.2 Levels A and AA, plus best practices</td>
+                                        <td>Pass. No violations on any of the five pages at six screen widths.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Color contrast</th>
@@ -393,107 +296,69 @@
                                     <tr>
                                         <th scope="row">Keyboard only</th>
                                         <td><kbd>Tab</kbd> through every page in Chrome</td>
-                                        <td>Pass. Every link, button and field can be reached, and the focus outline is always visible. The skip link works and <kbd>Esc</kbd> closes the phone menu.</td>
+                                        <td>Pass. Every link, button and field can be reached, and the focus outline is always visible. The skip link works, and the phone menu closes with <kbd>Esc</kbd>, when focus moves out of it, or with a click elsewhere.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Responsive layout</th>
-                                        <td>Chrome at 320, 375, 768 and 1280 pixels wide</td>
-                                        <td>Pass. No sideways scrolling of the page. Wide tables scroll inside their own box.</td>
+                                        <td>Chrome at 320, 375, 768, 1024, 1280 and 1440 pixels wide</td>
+                                        <td>Pass. No sideways scrolling of the page, and the big numbers stay inside their boxes. On phones the widest tables scroll sideways inside their own box, and that box can be scrolled from the keyboard.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Reduced motion</th>
                                         <td>Chrome set to prefer reduced motion</td>
-                                        <td>Pass. The banner stays still and its pause button is hidden.</td>
+                                        <td>Pass. The hover lifts on cards and buttons and the skip link’s slide turn off, and the tilted stickers straighten.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Demo form</th>
-                                        <td>Filled in and sent with the keyboard</td>
-                                        <td>Pass. An empty form is blocked, and the confirmation appears in the status message.</td>
+                                        <td>Sent empty, with a bad email address and filled in correctly</td>
+                                        <td>Pass. Each problem gets a written error under its field, and focus moves to the first one. A correctly filled form shows the confirmation in the status message.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Color contrast, second opinion</th>
                                         <td>WAVE browser extension</td>
-                                        <td>Not run yet</td>
+                                        <td>Pass. 0 contrast errors across every page.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Screen reader</th>
                                         <td>VoiceOver with Safari</td>
-                                        <td>Not run yet</td>
+                                        <td>Pass. Worked on Safari and Firefox.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Real devices</th>
-                                        <td>A phone and a tablet</td>
+                                        <td>A laptop and a phone</td>
+                                        <td>Pass. Worked as expected on a MacBook (Chrome, Firefox, and Safari) and an iPhone (Firefox and Safari).</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Disabled testers</th>
+                                        <td>People who use assistive technology every day</td>
                                         <td>Not run yet</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                     </section>
-
-                    <section id="issues">
-                        <h2>Problems found and fixed</h2>
-                        <p>
-                            Testing found real problems. These are the ones
-                            that were fixed, and how.
-                        </p>
-                        <dl>
-                            <dt>The home page banner never stopped moving</dt>
-                            <dd>
-                                WCAG says anything that moves for more than five seconds needs a way to stop it. The banner now has a pause button, and it only starts moving once the script that runs the button has loaded.
-                            </dd>
-                            <dt><kbd>Esc</kbd> did not close the phone menu</dt>
-                            <dd>
-                                Keyboard users had to tab back to the Menu button to close it. <kbd>Esc</kbd> now closes the menu and puts focus back on the button.
-                            </dd>
-                            <dt>The home page had no title in the document outline</dt>
-                            <dd>
-                                The <code>h1</code> sat inside a <code>section</code>, so it titled that section and left the page itself untitled. The wrapper is now a plain <code>div</code>.
-                            </dd>
-                            <dt>The headline ran off the edge of a 320 pixel screen</dt>
-                            <dd>
-                                The longest word was wider than the smallest phones. The headline's minimum size in <code>clamp()</code> is now smaller.
-                            </dd>
-                            <dt>Table captions were cut off on phones</dt>
-                            <dd>
-                                Wide tables scroll sideways, and the caption scrolled away with them. The caption text now stays in view while the table scrolls.
-                            </dd>
-                        </dl>
-                        <h3>Known limits</h3>
-                        <ul>
-                            <li>
-                                <strong>The layout needs JavaScript.</strong> Tailwind is loaded with its in-browser script, which builds the styles when the page opens. With JavaScript off, the content, links and reading order all still work, but most of the layout styling is missing. A build step that outputs a plain CSS file would fix this.
-                            </li>
-                            <li>
-                                <strong>The fonts come from Google Fonts.</strong> If they are blocked or slow, the page falls back to the device's own fonts.
-                            </li>
-                            <li>
-                                <strong>Three tests are still to do,</strong> as the log shows: WAVE, a screen reader and real devices.
-                            </li>
-                            <li>
-                                <strong>The demo form does not send anything.</strong> It is there to show the markup.
-                            </li>
-                        </ul>
-                    </section>
-
                     <section id="tools">
                         <h2>Tools</h2>
-                        <ol class="sources">
+                        <ol>
                             <li>W3C. <a href="https://validator.w3.org/nu/">Nu HTML Checker</a>.</li>
-                            <li>Deque. <a href="https://www.deque.com/axe/">axe accessibility testing engine</a>.</li>
+                            <li>Deque. <a href="https://github.com/dequelabs/axe-core">axe-core accessibility testing engine</a>.</li>
                             <li>WebAIM. <a href="https://wave.webaim.org/">WAVE Web Accessibility Evaluation Tools</a>.</li>
-                            <li>WebAIM. <a href="https://webaim.org/resources/contrastchecker/">Contrast Checker</a>.</li>
+                            <li><a href="https://chromewebstore.google.com/detail/html5-outliner/afoibpobokebhgfnknfndkgemglggomo">HTML5 Outliner</a> extension for Chrome.</li>
+                            <li>Apple. <a href="https://support.apple.com/guide/voiceover/welcome/mac">VoiceOver User Guide for Mac</a>.</li>
                             <li><a href="https://tailwindcss.com/">Tailwind CSS</a> and <a href="https://daisyui.com/">daisyUI</a>.</li>
                             <li>Google Fonts. <a href="https://fonts.google.com/specimen/Archivo+Black">Archivo Black</a> and <a href="https://fonts.google.com/specimen/Space+Grotesk">Space Grotesk</a>.</li>
                         </ol>
                         <p class="next-page">
-                            <a href="index.html" class="btn btn-neutral btn-lg rounded-none">Back to the start</a>
+                            <a href="index.html" class="ink-card bg-primary">
+                                <span class="font-display text-2xl uppercase">Back to the start</span>
+                                <span>The home page, and the way in to Why, What and How.</span>
+                            </a>
                         </p>
                     </section>
                 </div>
             </div>
         </main>
 
-        <!-- FOOTER START -->
         <footer class="bg-neutral text-neutral-content">
             <div
                 class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 sm:flex-row sm:items-center sm:justify-between"
@@ -506,7 +371,6 @@
                 </p>
             </div>
         </footer>
-        <!-- FOOTER END -->
-        <script src="final.js" defer></script>
+        <script src="final.js"></script>
     </body>
 </html>

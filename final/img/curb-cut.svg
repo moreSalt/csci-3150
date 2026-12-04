@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="170 30 470 270" width="470" height="270">
+  <!-- A curb cut: the yellow ramp joins the street (left) to the sidewalk (right).
+       A suitcase rolls up the ramp; a wheelchair user and a stroller are
+       on the sidewalk beyond it. -->
+  <rect width="640" height="300" fill="#fdf6e3" />
+  <!-- street -->
+  <rect x="0" y="230" width="640" height="70" fill="#14110f" />
+  <line x1="20" y1="266" x2="620" y2="266" stroke="#ffd400" stroke-width="6" stroke-dasharray="40 28" />
+  <g stroke="#14110f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- sidewalk and ramp -->
+    <path d="M210 230 L330 170 H640 V230 Z" fill="#f3e9cf" />
+    <path d="M210 230 L330 170 V230 Z" fill="#ffd400" />
+
+    <!-- suitcase rolling up the ramp -->
+    <g transform="translate(264 203) rotate(-26.57)">
+      <path d="M-10 -66 v-22 h20 v22" fill="none" />
+      <rect x="-24" y="-66" width="48" height="52" fill="#c4005a" />
+      <circle cx="-14" cy="-7" r="7" fill="#fdf6e3" />
+      <circle cx="14" cy="-7" r="7" fill="#fdf6e3" />
+    </g>
+
+    <!-- wheelchair user -->
+    <path d="M404 86 L418 94 V128 H468 L480 152" fill="none" />
+    <circle cx="430" cy="138" r="30" fill="#fdf6e3" />
+    <circle cx="430" cy="138" r="5" fill="#14110f" />
+    <circle cx="482" cy="160" r="9" fill="#fdf6e3" />
+    <path d="M440 84 L434 122 H466 L474 146" fill="none" stroke-width="10" />
+    <path d="M440 96 L462 108" fill="none" stroke-width="8" />
+    <circle cx="442" cy="64" r="15" fill="#1e40ff" />
+
+    <!-- stroller -->
+    <path d="M532 100 H596 A36 36 0 0 1 560 136 H532 Z" fill="#1e40ff" />
+    <path d="M532 100 L512 84" fill="none" />
+    <path d="M544 136 L542 148 M580 132 L586 148" fill="none" />
+    <circle cx="542" cy="159" r="11" fill="#fdf6e3" />
+    <circle cx="588" cy="159" r="11" fill="#fdf6e3" />
+  </g>
+</svg>
