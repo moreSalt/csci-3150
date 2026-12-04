@@ -26,3 +26,10 @@ form,
 .skip-link:focus {
     transform: translateY(0);
 }
+
+/* No sliding for people who ask their system for less motion */
+@media (prefers-reduced-motion: reduce) {
+    .skip-link {
+        transition: none;
+    }
+}
